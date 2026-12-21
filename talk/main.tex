@@ -1,0 +1,759 @@
+% XeLaTeX. For the English edition compile english.tex.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fix-cm}
+\usepackage{fontspec,xeCJK,booktabs,tikz,amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setmonofont{DejaVu Sans Mono}[Scale=.89]
+\setCJKmainfont{Noto Sans CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+\ifdefined\English
+  \newcommand{\B}[2]{#2}
+\else
+  \newcommand{\B}[2]{#1}
+\fi
+\definecolor{ink}{HTML}{183447}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{blue}{HTML}{316886}
+\definecolor{rust}{HTML}{BC4F2C}
+\definecolor{cloud}{HTML}{EFF5F6}
+\definecolor{muted}{HTML}{506A78}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink,bg=cloud}
+\setbeamercolor{section in head/foot}{fg=blue,bg=white}
+\setbeamercolor{block body}{bg=cloud,fg=ink}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\newcommand{\area}[2]{\gdef\currentarea{\B{#1}{#2}}}
+\area{开场}{Introduction}
+\setbeamertemplate{frametitle}{\nointerlineskip
+ \begin{beamercolorbox}[wd=\paperwidth,ht=8.2mm,dp=3.3mm,leftskip=7.5mm]{frametitle}%
+ {\color{sea}\rule[-.6mm]{1mm}{5.1mm}}\hspace{2.6mm}{\fontsize{15}{18}\selectfont\bfseries\insertframetitle}
+ \end{beamercolorbox}}
+\setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=3.6mm,dp=2.6mm,leftskip=8mm,rightskip=8mm]{section in head/foot}
+ \fontsize{8}{9}\selectfont\bfseries \currentarea\hfill \insertframenumber\end{beamercolorbox}}
+\newcommand{\key}[1]{{\color{sea}\bfseries #1}}
+\newcommand{\hot}[1]{{\color{rust}\bfseries #1}}
+\newcommand{\sub}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\gap}{\par\vspace{2mm}}
+\newcommand{\code}[2][0pt]{\par\noindent\hspace*{#1}{\ttfamily\fontsize{8.4}{10.4}\selectfont\detokenize{#2}}\par}
+\newenvironment{listingbox}{\begin{beamercolorbox}[wd=\linewidth,sep=2.4mm]{block body}\raggedright}{\end{beamercolorbox}}
+\newcommand{\plot}[1]{\centering\includegraphics[width=\linewidth,height=5.94cm,keepaspectratio]{#1}}
+\newcommand{\paircols}[3]{\begin{columns}[c,onlytextwidth]\begin{column}{#1\textwidth}#2\end{column}\begin{column}{\dimexpr\textwidth-#1\textwidth-.045\textwidth\relax}\raggedright #3\end{column}\end{columns}}
+\newcommand{\showplot}[2]{\paircols{.563}{\plot{#1}}{#2}}
+\newcommand{\tline}[2]{\key{#1}\par #2\par}
+\renewcommand{\arraystretch}{1.19}
+\setlength{\tabcolsep}{5pt}
+\newcommand{\capline}[2]{\par\vspace{1.4mm}{\centering\fontsize{8.6}{10.6}\selectfont\color{muted}\B{#1}{#2}\par}}
+\newcommand{\imagecap}[3]{\centering\includegraphics[width=\linewidth,height=5.05cm,keepaspectratio]{#1}\capline{#2}{#3}}
+\newcommand{\widefig}[2]{\par{\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}\par}}
+\newcommand{\smalltext}{\fontsize{9.8}{12}\selectfont}
+
+
+\begin{document}
+\begin{frame}
+\paircols{.49}{
+\key{GEANT4 \quad / \quad SHASHLIK ECAL}\par\vspace{5mm}
+{\fontsize{17.6}{24}\selectfont\bfseries\B{电磁量能器的\\Geant4 模拟与事例重建}{Geant4 simulation and\\event reconstruction\\in an electromagnetic\\calorimeter}\par}
+\vspace{4mm}
+\B{从单元格能量沉积到\\双光子不变质量}{From cell deposits to the diphoton mass}
+}{\imagecap{fig/pair}{10 GeV $\pi^0\to\gamma\gamma$ 事例的横向能量沉积}{Transverse deposits in a 10 GeV $\pi^0\to\gamma\gamma$ event}}
+\end{frame}
+
+\area{Geant4 模拟}{Geant4 simulation}
+\begin{frame}{\B{电磁量能器的几何结构}{Geometry of the electromagnetic calorimeter}}
+\noindent\makebox[\linewidth][c]{\begin{tikzpicture}[x=1cm,y=.72cm,>=Stealth,font=\small]
+\draw[->,thick,ink] (-.65,1.02)--(.32,1.02);
+\foreach \x/\label/\col in {.4/SPD/sea,2.2/Pb/muted,4.0/PS/sea}{
+ \fill[\col] (\x,0) rectangle +(1.02,2.1);
+ \node[white,font=\bfseries] at (\x+.51,1.05) {\label};
+ \node at (\x+.51,-.32){15};}
+\foreach \x in {1.81,3.61}{\node[muted] at (\x,-.32){13};}
+\foreach \i in {0,...,8}{\fill[muted] (5.08+\i*.455,0) rectangle +(.14,2.1);\fill[sea!78] (5.22+\i*.455,0) rectangle +(.285,2.1);}
+\node[above] at (7.12,2.14){ECAL $\times\,66$};
+\node at (7.12,-.32){$2\;\mathrm{Pb}+4\;\mathrm{C_8H_8}$};
+\node[anchor=east,muted] at (.18,-.32){mm};
+\begin{scope}[shift={(10.18,-.32)},y=1cm]\draw[step=.20,blue!65] (0,0) grid (2,2);\end{scope}
+\node[above] at (11.18,2.49){$10\times10$};
+\node at (11.18,-.8){$p=40.4$ mm};
+\end{tikzpicture}}
+\capline{探测器纵向结构与灵敏层的横向分区。长度单位为 mm。}{Longitudinal layout and transverse segmentation. Dimensions in mm.}
+\vspace{.5mm}
+\paircols{.54}{\begin{listingbox}
+\code{for (G4int layer = 0;}
+\code[1.5em]{layer < DetectorConfig::layerCount;}
+\code[1.5em]{++layer)}
+\code[1em]{PlaceAtZ(period, world,}
+\code[1em]{DetectorConfig::PeriodCenterZ(layer), layer);}
+
+\end{listingbox}}{\smalltext
+\B{粒子依次经过带电粒子探测器 SPD、铅转换层、预簇射探测器 PS 和 ECAL。}{Particles traverse the SPD charge detector, lead converter, preshower (PS) and ECAL.}
+\gap\B{ECAL 的 66 个采样周期各含 2 mm 铅板和 4 mm 塑料闪烁体。每层 $10\times10$ 格，单元格边长 40.4 mm。}{Each of the 66 ECAL periods contains 2 mm of lead and 4 mm of scintillator. Each active plane has $10\times10$ cells of side 40.4 mm.}}
+\end{frame}
+
+\begin{frame}{\B{从粒子输运到单元格能量沉积}{From particle transport to cell deposits}}
+\paircols{.35}{\smalltext
+\tline{\B{产生初级粒子}{Generate primaries}}{\B{从固定顶点发射指定种类和能量的粒子。}{Fire particles of a given type and energy from a fixed vertex.}}
+\gap\tline{\B{开始事例}{Begin event}}{\B{将各探测器的沉积数组清零。}{Reset all deposit arrays.}}
+\gap\tline{\B{粒子输运}{Transport}}{\B{逐步累加初级和次级粒子的能量沉积。}{Accumulate deposits from primaries and secondaries at each step.}}
+\gap\tline{\B{结束事例}{End event}}{\B{将真值与读出写入 ROOT。}{Write truth and readout to ROOT.}}
+}{
+\key{\texttt{SteppingAction.cc}}\par
+\begin{listingbox}
+\code{const auto energy = step->GetTotalEnergyDeposit();}
+\code{if (logical == detector_->EcalActive())}
+\code[1.3em]{eventAction_->AddEcal(layer, cell, energy);}
+\end{listingbox}
+\gap\smalltext\B{\texttt{logical} 指向输运步起点所在物理体对应的逻辑体。若它是 ECAL 闪烁体，就把这一步的沉积记入对应单元。}{\texttt{logical} points to the logical volume at the start of the step. If it is ECAL scintillator, add the deposit to the corresponding cell.}
+\gap\key{\texttt{EventAction::AddEcal}}\par
+\begin{listingbox}
+\code{ecalMeV_.at(DetectorConfig::VoxelId(layer, cell))}
+\code[1.3em]{+= energy / CLHEP::MeV;}
+\end{listingbox}
+\capline{同一单元内，不同粒子、不同输运步的能量沉积逐次累加。}{Each cell accumulates contributions across tracks and steps.}}
+\end{frame}
+
+\begin{frame}{\B{模拟样本与数据处理流程}{Simulation samples and data processing}}
+\centering
+\key{\B{生产清单}{Manifest} $\longrightarrow$ \B{Geant4 宏文件}{Geant4 macros} $\longrightarrow$ HTCondor $\longrightarrow$ ROOT $\longrightarrow$ \B{事例重建}{Reconstruction}}
+\gap\smalltext
+\B{每个 ROOT 事例保存初级粒子信息、衰变产物和各灵敏单元的能量沉积。}{Each ROOT entry stores primary and decay information and the energy deposited in each active cell.}
+\gap
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrl@{}}\toprule
+\B{样本}{Sample}&\B{入射能量}{Beam energy} [GeV]&\B{事例数}{Events}&\B{用途}{Purpose}\\\midrule
+\B{窄角 $\gamma$}{Narrow $\gamma$}&1--300 \B{（八档）}{(8 points)}&16,000&\B{能量刻度与分辨率}{Energy scale and resolution}\\
+\B{宽角 $\gamma$}{Wide $\gamma$}&1, 2, 5&6,000&\B{位置刻度}{Impact calibration}\\
+$e^-,\pi^+$&50&4,000&\B{与原有光子样本比较}{Original PID study with photons}\\
+$\pi^0\to\gamma\gamma$&10&10,000&\B{双光子重建}{Diphoton reconstruction}\\
+$\gamma,e^-,\pi^+$&5, 10, 20, 50, 100&30,000&\B{补充粒子鉴别研究}{Additional PID study only}\\\bottomrule
+\end{tabular*}
+\gap\B{单粒子样本按文件编号划分，偶数分片用于训练，奇数分片作为预留检验样本。}{For single particles, even-numbered files train the models and odd-numbered files provide independent tests.}
+\end{frame}
+
+\area{单簇重建}{Single showers}
+\begin{frame}{\B{从横向能量沉积重建单个簇射}{Reconstructing a shower from its transverse deposits}}
+\paircols{.456}{\imagecap{fig/single}{10 GeV 单光子的横向能量沉积与 $3\times3$ 窗口。十字标出质心。}{A 10 GeV photon and its $3\times3$ window. The cross marks the centroid.}}{\smalltext
+\B{uproot 按列读入整批事例。Awkward Array 保存长度不同的粒子记录，NumPy 处理规则排列的读出。}{uproot reads columns in batches. Awkward Array stores variable-length particle records and NumPy handles regular cell arrays.}
+\gap\B{沿 ECAL 的 66 层求和，再加上同格 PS 沉积。}{Sum the 66 ECAL layers and add the PS cell by cell.}
+\begin{listingbox}
+\code{ecal = ecal.reshape(-1, 66, 100)}
+\code{plane = ps + ecal.sum(axis=1)}
+\end{listingbox}
+\gap\B{以左图事例为例，选取能量沉积最大的单元格作为种子，在周围 $3\times3$ 区域 $W$ 重建簇射。}{In the event at left, the hottest cell seeds a $3\times3$ shower window $W$.}
+\[E_{\rm raw}=\sum_{i\in W}E_i,\quad
+\boldsymbol r_c=\frac{\sum_{i\in W}E_i\boldsymbol r_i}{E_{\rm raw}}.\]
+\vspace{-1mm}\key{1.646 GeV}\quad $(24.13,18.49)$ mm}
+\end{frame}
+
+\area{单光子能量刻度}{Photon energy scale}
+\begin{frame}{\B{用高斯函数描述单光子能量谱的主峰}{Gaussian fits to single-photon energy peaks}}
+\smalltext\B{簇射和采样涨落使同一能量的光子形成有宽度的能谱。为减小长尾的影响，各能点分别确定主峰拟合区间。}{Shower and sampling fluctuations broaden each spectrum. A separate fit window at each energy limits the influence of long tails.}
+\par\smallskip\centering
+\(\displaystyle w_{68}=(Q_{84}-Q_{16})/2,\quad |E_{\rm raw}-Q_{50}|\leq 2.5w_{68}\)
+\quad\B{$Q_p$ 为第 $p$ 百分位数。}{$Q_p$ is percentile $p$.}
+\widefig{fig/raw_gaussian_cores}{4.23cm}
+\capline{1、10、300 GeV 预留检验光子的原始簇能量谱。虚线为拟合界限，绿线为高斯逐箱积分，下图为观测数减拟合预期。}{Raw cluster spectra for 1, 10 and 300 GeV test photons. Dashed lines bound the fit. Green shows Gaussian bin integrals. Below, observed minus expected counts.}
+\end{frame}
+
+\begin{frame}{\B{利用单光子能量谱确定线性能标}{Setting the linear energy scale with single photons}}
+\paircols{.55}{\imagecap{fig/energy_scale}{训练谱的原始峰位与入射能量。下图为刻度后峰位相对于入射能量的偏差。}{Raw training peaks versus beam energy. Below, relative peak bias after calibration.}}{\smalltext
+\B{采样量能器直接读出灵敏材料中的能量沉积。用已知入射能量的光子确定响应。}{The calorimeter samples energy in the active material. Photons of known energy determine its response.}
+\gap\B{对八档训练样本分别拟合原始能量谱的峰位，再拟合线性响应。}{Fit the raw peak at each of eight training energies, then fit a straight line.}
+\[\mu_{\rm raw}=sE_{\rm true}+b\]
+\key{\B{反解得到逐事例的能量刻度}{Invert the response for each event}}
+\[\boxed{E_\gamma=6.04170E_{\rm raw}+0.01584}\]
+\capline{两种能量均以 GeV 为单位。}{Both energies are in GeV.}}
+\end{frame}
+
+\begin{frame}{\B{电磁量能器的能量分辨率}{Energy resolution as a function of beam energy}}
+\paircols{.545}{\imagecap{fig/energy_resolution}{预留检验光子的相对能量分辨率及三项式拟合。下图为测量值减拟合值，单位为百分点。}{Relative resolution for test photons and three-term fit. Below, data minus fit in percentage points.}}{\smalltext
+\B{固定线性能标，逐事例修正预留检验光子的能量。拟合各档主峰，用高斯宽度 $\sigma_{\rm cal}$ 除以刻度后峰位 $\mu_{\rm cal}$。}{Apply the fixed scale to each test photon. At each beam energy, divide the Gaussian width $\sigma_{\rm cal}$ by the calibrated peak $\mu_{\rm cal}$.}
+\[\frac{\sigma_{\rm cal}}{\mu_{\rm cal}}=\sqrt{\frac{\alpha^2}{E}+\beta^2+\frac{\gamma^2}{E^2}}\]
+\centering
+\begin{tabular}{@{}lr@{}}\toprule
+\B{随机项}{Stochastic} $\alpha$&7.92\% $\sqrt{\rm GeV}$\\
+\B{常数项}{Constant} $\beta$&0.532\%\\
+\B{噪声项}{Noise} $\gamma$&65.8 MeV\\\midrule
+$\chi^2/{\rm ndf}$&6.44 / 5\\\bottomrule
+\end{tabular}}
+\end{frame}
+
+\area{前表面位置刻度}{Front-face position}
+\begin{frame}{\B{位置刻度：从簇射质心映射到前表面入射点}{From the shower centroid to the front-face impact}}
+\paircols{.55}{
+\begin{tikzpicture}[x=.845cm,y=.93cm,>=Stealth,font=\small]
+\fill[cloud] (5.18,-.35) rectangle (7.94,4.25);
+\draw[blue,thick] (5.18,-.35)--(5.18,4.25);
+\draw[->,muted] (-.05,.35)--(8.18,.35) node[right]{$z$};
+\draw[densely dashed,blue] (6.72,.35)--(6.72,3.65);
+\draw[thick,sea,->] (0,.35)--(7.5,3.65);
+\draw[thick,rust,dashed] (0,.35)--(5.18,3.307);
+\draw[muted,dotted] (5.18,3.307)--(6.72,3.307);
+\fill[ink] (0,.35) circle(2pt) node[above left]{$V$};
+\fill[sea] (5.18,2.629) circle(2.3pt) node[below right]{$x_0$};
+\fill[rust] (6.72,3.307) circle(2.3pt) node[above]{$u$};
+\draw[<->,blue] (0,-.1)--(5.18,-.1) node[midway,below]{$L=5$ m};
+\draw[<->,blue] (5.18,-.1)--(6.72,-.1) node[midway,below]{$d$};
+\node[above] at (5.18,4.25){$z=0$};
+\node[anchor=west,rust] at (.0,3.83){\B{把质心放在前表面}{Centroid at the face}};
+\draw[->,rust] (2.4,3.52)--(3.8,2.54);
+\end{tikzpicture}
+\capline{光子出射顶点 $V$、前表面入射点 $x_0$ 与簇射质心 $u$ 的几何关系。}{Emission vertex $V$, front-face impact $x_0$ and shower centroid $u$.}
+}{\smalltext
+\B{光子从距离量能器前表面 5 m 的固定顶点沿不同方向出射。}{Photons leave a fixed vertex 5 m from the front face in different directions.}
+\gap\B{簇射质心位于前表面之后约 150 mm。仅考虑几何投影，质心坐标约为}{The shower centroid lies about 150 mm inside the calorimeter. A geometric projection gives}
+\[u\simeq x_0(1+d/L)=1.03\,x_0.\]
+\B{由横向质心估计前表面入射点，再从顶点连向入射点，得到光子方向。}{Estimate the front-face impact from the centroid, then draw the ray from the vertex.}
+\[\hat{\boldsymbol n}=\frac{(x_0,y_0,L)}{\sqrt{x_0^2+y_0^2+L^2}}\]}
+\end{frame}
+
+\begin{frame}{\B{单元格分区和边缘漏能怎样影响位置测量？}{How segmentation and edge leakage affect position}}
+\paircols{.535}{\imagecap{fig/raw}{宽角光子的原始簇射质心与前表面真实入射坐标。两轴合并。}{Raw centroid versus true front-face impact for wide-angle photons, both axes combined.}}{\smalltext
+\tline{\B{单元格分区}{Cell segmentation}}{\B{每个单元格的能量沉积都按格中心坐标参与质心计算。光子入射位置在格间移动时，质心偏差呈周期性变化。}{Each deposit enters the centroid at its cell center. As the impact moves across cells, the bias repeats.}}
+\gap\tline{\B{边缘漏能}{Edge leakage}}{\B{部分簇射粒子逸出探测范围，测得的总能量减小，质心向量能器内部偏移。}{Particles escaping the detector reduce the measured energy and shift the centroid inward.}}
+\gap\key{\B{前表面延伸至 $\pm202$ mm，最外侧单元格的中心位于 $\pm181.8$ mm。}{The face extends to $\pm202$ mm. The last cell centers lie at $\pm181.8$ mm.}}}
+\end{frame}
+
+\begin{frame}{\B{用周期函数和分段线性函数修正位置偏差}{Periodic and piecewise linear position corrections}}
+\smalltext\centering
+$f(u)=a\,u/p+b_1\sin(2\pi u/p)+b_2\sin(4\pi u/p)+h(u)$\quad $p=40.4$ mm
+\gap
+\paircols{.582}{\imagecap{fig/position_wide}{上图为真实入射坐标减质心，绿线为 $f(u)-u$。下图为修正后坐标减真值，蓝点用共用函数，橙圈按能量分档。}{True impact minus centroid and fitted $f(u)-u$ in green. Residuals below compare pooled (blue) and energy-specific (orange) fits.}}{\smalltext
+\B{两轴共用一个函数。线性项描述几何缩放，两阶正弦项描述单元格分区产生的周期性偏差。}{Both axes share a linear scale and two sine terms for the periodic cell bias.}
+\gap\B{当质心坐标 $|u|$ 超过 155、170、177 mm 时，$h(u)$ 依次加入线性项，改变边缘修正的斜率。}{The edge term $h(u)$ changes slope at $|u|=155$, 170 and 177 mm.}
+\gap\key{\B{最外一排从 161.6 mm 开始。}{The outer row starts at 161.6 mm.}}\par
+\B{真实入射点有零、一、两个坐标的绝对值越过这条线，分别归入内区、边、角。}{Zero, one or two true coordinates beyond this boundary in absolute value define the interior, sides and corners.}}
+\end{frame}
+
+\begin{frame}{\B{单光子的位置刻度结果}{Single-photon position calibration}}
+\B{使用 1、2、5 GeV 的 1,751 个宽角光子拟合位置修正函数。在独立的预留检验样本上，计算重建入射点与真实入射点之间的每轴均方根误差。}{Fit the position function to 1,751 wide-angle photons at 1, 2 and 5 GeV. Evaluate the per-axis root mean square error on independent test photons.}
+\[{\rm RMSE}=\sqrt{\frac{1}{2N}\sum_{i=1}^N[(x_i^{\rm reco}-x_i^{\rm true})^2+(y_i^{\rm reco}-y_i^{\rm true})^2]}\]
+\centering
+\begin{tabular}{@{}lrrr@{}}\toprule
+\B{区域}{Region}&\B{光子数}{Photons}&\B{刻度前}{Raw} [mm]&\B{刻度后}{Calibrated} [mm]\\\midrule
+\B{内区}{Interior}&1,080&6.38&3.87\\
+\B{边}{Sides}&527&8.40&6.23\\
+\B{角}{Corners}&58&10.65&8.39\\\midrule
+\B{全部}{All}&1,665&7.25&\key{4.94}\\\bottomrule
+\end{tabular}
+\capline{3,000 个预留检验光子中，1,687 个射入前表面，1,665 个形成可测量的簇。}{Of 3,000 test photons, 1,687 reach the face and 1,665 form measurable clusters.}
+\end{frame}
+
+\area{粒子鉴别}{Particle identification}
+\begin{frame}{\B{如何确定区分光子和电子的 SPD 阈值？}{Choosing the SPD threshold for photons and electrons}}
+\paircols{.51}{\imagecap{pid/threshold}{原有 50 GeV 样本。上图为 SPD 总沉积，下图为两类识别效率之和随阈值的变化。}{Original 50 GeV sample. SPD deposits above and the sum of identification efficiencies below.}}{\smalltext
+\B{电子穿过 SPD 时会产生电离沉积。光子可以直接穿过，也可能产生带电次级粒子。}{Electrons ionize the SPD. Photons may pass through or produce charged secondaries.}
+\gap\key{\B{只保留一位判别信号}{One bit from the total SPD deposit}}
+\[E_{\rm SPD}<t\Rightarrow\gamma,\quad E_{\rm SPD}\geq t\Rightarrow e^-\]
+\B{我们暂时假定光子和电子的识别效率同等重要。在训练样本上扫描阈值，取两种识别效率的算术平均值最大的位置。}{We give photon and electron efficiencies equal weight and maximize their mean on the training set.}
+\[t^*=\arg\max_t\,\frac{\epsilon_\gamma(t)+\epsilon_e(t)}2\]
+\B{取 \key{3.1 MeV}，预留检验样本中光子识别效率为 70.9\%，电子为 96.1\%。}{At \key{3.1 MeV}, test efficiencies are 70.9\% for photons and 96.1\% for electrons.}}
+\end{frame}
+
+\begin{frame}{\B{利用簇射形状区分电磁粒子和强子}{Separating EM showers from pions}}
+\paircols{.48}{\smalltext
+\B{PS 位于铅转换层之后。用 PS 与 ECAL 的能量沉积比衡量簇射早期的相对沉积。}{The PS follows the lead converter. Its deposit relative to the ECAL measures early shower activity.}
+\widefig{review/ratio}{3.16cm}
+\capline{新增 50 GeV 样本，每类检验 1,000 例。阴影为电磁候选区间，末箱合并比值不低于 10\% 的事例。}{New 50 GeV test sample, 1,000 per class. Shading marks the EM window. The last bin includes ratios of 10\% and above.}
+\smallskip\B{光子与正 $\pi$ 介子的分布重叠。窗口保留 59.8\% 的光子，也接受 20.1\% 的正 $\pi$ 介子。}{The overlap admits 20.1\% of pions while retaining 59.8\% of photons.}
+}{\smalltext
+\B{电磁簇射的横向能量通常更集中。我们用横向二阶矩 $M_2$ 和 ECAL 总沉积筛选电磁粒子，再用 SPD 区分光子和电子。}{EM showers are typically more compact. Select them with the transverse second moment and ECAL energy, then split photons and electrons with the SPD.}
+\gap\centering\small
+\begin{tabular}{@{}lr@{}}\toprule
+\B{电磁粒子筛选变量}{EM selection}&\B{三类平均效率}{Mean efficiency}\\\midrule
+PS / ECAL &67.35\%\\
+$1\times1\,/\,3\times3$&72.39\%\\
+$3\times3\,/\,5\times5$&89.12\%\\
+\B{ECAL 总沉积}{ECAL deposit}&89.44\%\\
+\B{横向二阶矩}{Transverse moment} $M_2$&89.89\%\\
+\key{$M_2$ + ECAL}&\key{91.94\%}\\\bottomrule
+\end{tabular}
+\capline{5、10、20、50、100 GeV 分档设阈。五个能点和三类粒子等权平均。}{Separate cuts at 5, 10, 20, 50 and 100 GeV. Equal weights for energies and species.}}
+\end{frame}
+
+\area{双光子重建}{Diphoton reconstruction}
+\begin{frame}{\B{如何从一个事例中重建两个光子？}{Reconstructing two photons in one event}}
+\paircols{.447}{\widefig{fig/pair}{4.35cm}\capline{10 GeV $\pi^0$ 事例的两个峰与 $3\times3$ 重建窗口。}{Two peaks and their $3\times3$ windows in a 10 GeV $\pi^0$ event.}
+\capline{等分能量时张角最小，约 27 mrad。飞行 5 m 后间距约 135 mm，相当于 3.34 个单元格边长。}{Equal energies give the minimum angle of 27 mrad. After 5 m the separation is 135 mm, or 3.34 cell widths.}}{\smalltext
+\tline{\B{寻找簇射种子}{Find seeds}}{\B{找出沉积为正且不低于周围八个单元格的格子。将相连的等高格合并为一个峰，选择最高的两个峰。}{Find positive cells at least as high as all eight neighbors. Merge connected equal-height maxima and keep the two highest peaks.}}
+\gap\tline{\B{分配窗口内的能量}{Share deposits}}{\B{共享格的能量分给较近的窗口中心。距离相同时，按两个峰的高度比例分配。}{Assign shared cells to the closer center. At equal distances, split in proportion to peak heights.}}
+\gap\tline{\B{减少误重建双光子的情况}{Suppress false photon pairs}}{\B{要求两个簇的原始能量均不低于 100 MeV。用同一算法处理 1,000 个 10 GeV 单光子事例，其中 1 个被误重建为双光子。}{Require at least 100 MeV of raw energy in each cluster. One of 1,000 single 10 GeV photons passes this two-shower selection.}}}
+\end{frame}
+
+\begin{frame}{\B{由两个光子的能量和方向重建不变质量}{Invariant mass from two photon energies and directions}}
+\paircols{.445}{
+\key{\B{回到开场的事例}{The opening event}}\gap
+\begin{tabular}{@{}lrr@{}}\toprule
+ & $\gamma_1$ & $\gamma_2$\\\midrule
+$E_{\rm raw}$ [GeV]&0.856&0.806\\
+$E_\gamma$ [GeV]&5.185&4.885\\
+$x_0$ [mm]&−34.33&38.17\\
+$y_0$ [mm]&−54.10&58.51\\\bottomrule
+\end{tabular}
+\gap\sub{\B{对两个簇分别应用单光子能量刻度和位置刻度。}{Apply the two photon calibrations separately.}}
+}{
+\B{从已知顶点指向两个落点，归一化得到光子方向。}{Normalize the rays from the known vertex to the two impacts.}
+\[\hat n_i=\frac{(x_{0i},y_{0i},L)}{\sqrt{x_{0i}^2+y_{0i}^2+L^2}}\]
+\[\theta=\arccos(\hat n_1\cdot\hat n_2)=26.78\ {\rm mrad}\]
+\[m_{\gamma\gamma}=\sqrt{2E_1E_2(1-\cos\theta)}\]
+\centering{\Large\color{sea}$m_{\gamma\gamma}=134.78$ MeV}
+}
+\end{frame}
+\begin{frame}{\B{双光子不变质量谱与重建效率}{Diphoton mass and reconstruction efficiency}}
+\paircols{.41}{\centering
+\includegraphics[trim=292bp 0 288bp 0,clip,height=5.02cm]{review/mass}
+\capline{双光子不变质量谱。虚线为中位数 $\pm2.5w_{68}$，绿线为高斯逐箱预期，下图为观测数减拟合预期。}{Diphoton spectrum. Dashed lines mark the median $\pm2.5w_{68}$. Green shows Gaussian bin integrals. Below, observed minus expected counts.}
+}{\smalltext
+\B{10,000 个衰变事例中，8,253 个通过双簇筛选。根据真值方向投影，8,406 个事例的两个光子都射入前表面，其中 8,251 个成功重建并匹配两个光子，效率为 \key{98.16\%}。}{Of 10,000 decays, 8,253 pass selection. Both true rays hit the face in 8,406 events. Both photons are reconstructed and matched in 8,251 of these, giving \key{98.16\%}.}
+\gap{\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule
+\B{方向重建}{Direction}&\B{中位数}{Median} [MeV]&$w_{68}$ [MeV]\\\midrule
+\B{原始质心}{Centroid}&137.74&9.37\\
+\B{前表面入射点}{Impact}&135.12&5.87\\\bottomrule
+\end{tabular}\par}
+\capline{全部候选，$w_{68}=(Q_{84}-Q_{16})/2$。}{All candidates, $w_{68}=(Q_{84}-Q_{16})/2$.}
+\gap\B{对 120.45 至 149.78 MeV 内的 7,992 个候选进行高斯拟合，得到}{A Gaussian fit to the 7,992 candidates between 120.45 and 149.78 MeV gives}
+\par\smallskip\centering\key{$\mu_m=135.17$ MeV \quad $\sigma_m=5.79$ MeV}}
+\end{frame}
+
+\pdfbookmark[1]{\B{备份}{Backup}}{extra}
+\area{备份　读出与数组}{Backup / Readout and arrays}
+\begin{frame}{\B{一个 ROOT 事例保存了哪些信息？}{One row per event, with a fixed readout order}}
+\paircols{.51}{\small
+\begin{tabular}{@{}lr@{}}\toprule
+\texttt{events} & \B{每事例元素数}{Values / event}\\\midrule
+\texttt{RAW\_SPD\_Energy} &100\\
+\texttt{RAW\_PS\_Energy} &100\\
+\texttt{RAW\_ECAL\_Energy}&$66\times100$\\
+\texttt{GEN\_decay\_E} &\B{随衰变而变}{variable}\\\bottomrule
+\end{tabular}
+\gap\sub{\B{沉积单位为 MeV。几何表把格号映射到毫米坐标。}{Deposits in MeV. Geometry tables map cell IDs to millimetres.}}
+}{
+\key{\B{从三维编号到一维下标}{From geometry to a flat index}}
+\[c=10i_y+i_x,\quad k=100\ell+c\]
+\B{第 2 个周期（$\ell=1$）的第 26 号格写到下标 126。}{Cell 26 in the second period ($\ell=1$) occupies index 126.}
+\gap\begin{listingbox}\code{return layer * CellCount() + cell;}\end{listingbox}
+\gap\sub{\B{事例键}{Event key}\quad\texttt{file, run\_id, event\_id}}
+}
+\end{frame}
+
+\begin{frame}{\B{从 66 层读出得到横向能量分布}{Sum over layers to get one tower map per event}}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \x/\name/\value in {0/uproot + Awkward/{$N\times6600$},4.9/NumPy/{$N\times66\times100$},9.8/NumPy/{$N\times100$}}{
+\node[anchor=west,ink] at (\x,.6){\bfseries\name};
+\node[anchor=west,sea] at (\x,-.18){\Large\value};}
+\draw[->,thick,blue] (2.55,-.1)--(4.6,-.1) node[midway,above]{\texttt{reshape}};
+\draw[->,thick,blue] (8.05,-.1)--(9.7,-.1) node[midway,above]{\texttt{sum}};
+\end{tikzpicture}
+\gap
+\begin{listingbox}
+\code{events = root["events"].arrays(fields, library="ak")}
+\code{ps, ecal = map(ak.to_numpy, (events.RAW_PS_Energy, events.RAW_ECAL_Energy))}
+\code{plane = ps + ecal.reshape(len(events), 66, 100).sum(axis=1)}
+\end{listingbox}
+\gap
+\B{uproot 按列读出，Awkward 保留每个事例的记录。规则读出转成 NumPy 数组后，沿周期轴求和，再加同格 PS 沉积。}{uproot selects columns. Awkward preserves event records. NumPy sums the regular readout over periods, then adds the PS in the same cell.}
+\end{frame}
+
+\begin{frame}{\B{如何批量处理不同长度的粒子记录？}{From variable-length records to regular arrays}}
+\paircols{.475}{
+\key{\B{每个事例有几个衰变产物？}{How many daughters per event?}}\gap
+\begin{listingbox}
+\code{ids = ak.Array([[22,22], [], [22,22]])}
+\code{ak.num(ids)  ->  [2, 0, 2]}
+\code{pair = ids[ak.num(ids) == 2]}
+\code{ak.to_numpy(pair).shape  -> (2, 2)}
+\end{listingbox}
+\gap\B{外层对应事例。先按长度选行，才能把每行两个光子排成矩形。}{The outer axis indexes events. Selecting rows of length two produces a rectangle.}
+}{
+\key{\B{两层、三个单元格的缩小例子}{Two layers, three towers}}\gap
+\[\underbrace{[2,4,0]}_{\ell=0}\;\underbrace{[3,1,0]}_{\ell=1}
+\longrightarrow\begin{pmatrix}2&4&0\\3&1&0\end{pmatrix}\]
+\B{保留事例轴，沿层轴相加。}{Keep events and sum over layers.}
+\[\underbrace{[5,5,0]}_{\rm ECAL}+\underbrace{[1,2,0]}_{\rm PS}=[6,7,0]\]
+\sub{\B{正式数据的形状为 $(N,66,100)$。}{The full array has shape $(N,66,100)$.}}
+}
+\end{frame}
+
+\begin{frame}{\B{怎样一次选出每个事例的 $3\times3$ 窗口？}{Selecting a $3\times3$ window for every event}}
+\paircols{.424}{\centering
+\begin{tikzpicture}[x=1.78cm,y=1.34cm]
+\fill[cloud] (0,0) rectangle (3,3);
+\fill[sea!24] (1,1) rectangle (2,2);
+\foreach \x in {0,1,2,3}{\draw[blue!50] (\x,0)--(\x,3) (0,\x)--(3,\x);}
+\foreach \id/\e in {34/5.49,35/16.37,36/20.83,44/29.00,45/1278.87,46/183.15,54/24.61,55/72.50,56/15.15}{
+\pgfmathsetmacro{\cx}{mod(\id,10)-3.5}
+\pgfmathsetmacro{\cy}{5.5-int(\id/10)}
+\node[muted,font=\scriptsize] at (\cx,\cy+.21){\id};
+\node[ink,font=\small\bfseries] at (\cx,\cy-.13){\e};}
+\end{tikzpicture}
+\capline{第 5 页的 10 GeV 光子。上方为格号，下方为 PS 和 ECAL 沉积之和，单位 MeV。}{The 10 GeV photon on slide 5. Each cell shows its ID above its PS + ECAL deposit in MeV.}
+}{\smalltext
+\begin{listingbox}
+\code{seed = plane.argmax(axis=1)}
+\code{dx = ix[None, :] - ix[seed, None]}
+\code{dy = iy[None, :] - iy[seed, None]}
+\code{mask = (abs(dx) <= 1) & (abs(dy) <= 1)}
+\code{window = plane * mask}
+\end{listingbox}
+\gap\B{第 45 格沉积最大，格坐标为 $(5,4)$。保留列 4--6 和行 3--5 的交集。}{Cell 45 at $(5,4)$ has the highest deposit. Keep columns 4--6 intersected with rows 3--5.}
+\gap\B{\texttt{None} 增加一个维度。全部格坐标 $(1,100)$ 与每个事例的种子坐标 $(N,1)$ 广播相减，得到 $(N,100)$ 的坐标差。}{\texttt{None} inserts an axis. Broadcasting subtracts the seed coordinates $(N,1)$ from all cell coordinates $(1,100)$ to give $(N,100)$ differences.}}
+\end{frame}
+
+\begin{frame}{\B{怎样由单元格坐标计算簇射质心？}{Computing centroids with the cell-coordinate matrix}}
+\paircols{.372}{\centering
+\key{\texttt{centers} \quad $(100,2)$}\gap
+\begin{tabular}{rrr}\toprule
+\B{格号}{Cell}&$x$ [mm]&$y$ [mm]\\\midrule
+0&−181.8&181.8\\
+34&−20.2&60.6\\
+45&20.2&20.2\\
+56&60.6&−20.2\\
+99&181.8&−181.8\\\bottomrule
+\end{tabular}
+\capline{几何表中的五行。每一行给出对应单元格的中心坐标。}{Five rows of the geometry table. Each row gives one cell center.}
+}{\smalltext
+\begin{listingbox}
+\code{total = window.sum(axis=-1)}
+\code{xy = (window @ centers) / total[..., None]}
+\end{listingbox}
+\gap\B{窗口外的沉积置零。矩阵乘法一次给出两个坐标的能量加权和。}{Set deposits outside the window to zero. One matrix product gives both weighted sums.}
+\[(E_0,\ldots,E_{99})\ \texttt{@}\ \texttt{centers}=\left(\sum_i E_ix_i,\sum_i E_iy_i\right)\]
+\B{上一页的九格合计 1,645.98 MeV。第 46 格比第 44 格沉积更多，质心向右偏移。}{The nine cells sum to 1,645.98 MeV. Cell 46 outweighs cell 44, shifting the centroid to the right.}
+\par\smallskip\key{$(x_c,y_c)=(24.13,18.49)$ mm}
+\capline{双簇输入为 $(N,2,100)$，输出为 $(N,2,2)$。每簇两个坐标共用同一个能量分母。}{For two showers, $(N,2,100)$ gives $(N,2,2)$. Both coordinates share the energy of their own shower.}}
+\end{frame}
+\area{备份　分簇与筛选}{Backup / Clusters and selection}
+\begin{frame}{\B{相连的等高格应该算几个峰？}{A flat peak and its window center are distinct}}
+\centering
+\B{同一行第 44、45、46 号格，其余格全为零。表内给出返回的窗口中心格编号。}{Cells 44, 45 and 46 lie in one row. All other cells are empty. Entries are window centers.}
+\gap
+\begin{tabular}{@{}lccc@{}}\toprule
+\B{沉积}{Deposits} [MeV]&\texttt{7fc42b6}&\texttt{50abfba}&\key{v2.2}\\\midrule
+$10,\ 10,\ 0$&44, 45&44&44\\
+$10,\ 10,\ 10$&44, 45&44&\key{45}\\
+$10,\ 10,\ 12$&46, 44&46, 44&\key{46}\\\bottomrule
+\end{tabular}
+\gap
+\B{将相连的等高极大格合并。根据平台及邻格的能量加权质心选择窗口中心。三格等高时，窗口移到 45，收回全部 30 MeV。若平台一端连到更高格，整个平台退出候选。}{Merge connected equal maxima and center the window using the local energy centroid. Centering the flat triplet at 45 recovers all 30 MeV. A higher neighbor anywhere along a plateau disqualifies the whole plateau.}
+\gap\sub{\B{实测 10,000 个 $\pi^0$ 事例中，旧版与新版都保留 8,253 个候选。}{Both versions retain 8,253 candidates in the 10,000 simulated decays.}}
+\end{frame}
+
+\begin{frame}{\B{共享格按距离和峰高分配，能量只计算一次}{Shared energy is counted once}}
+\paircols{.475}{
+\centering
+\begin{tikzpicture}[x=1.18cm,y=1.18cm]
+\fill[cloud] (0,0) rectangle (5,3);
+\fill[sea!25] (2,0) rectangle (3,3);
+\draw[blue!40,step=1] (0,0) grid (5,3);
+\draw[blue,line width=1.4pt] (0,0) rectangle (3,3);
+\draw[rust,line width=1.4pt,dashed] (2,0) rectangle (5,3);
+\foreach \x/\v/\id in {1.5/24/44,2.5/9/45,3.5/12/46}{
+\node[font=\large\bfseries] at (\x,1.5){\v};
+\node[muted] at (\x,-.32){\id};}
+\end{tikzpicture}
+\sub{\B{格内为 MeV，下方为格号。}{Deposits in MeV, cell IDs below.}}
+}{
+\B{45 号格到两个种子等距，按 $24:12$ 分成 6 和 3 MeV。}{Cell 45 is equidistant. The $24:12$ peak ratio splits 9 MeV into 6 and 3 MeV.}
+\[E_1=24+6=30,\quad E_2=12+3=15\]
+\begin{listingbox}
+\code{shared = window.all(axis=1)}
+\code{np.allclose(weights.sum(1), window.any(1))}
+\end{listingbox}
+\gap\smalltext\B{\texttt{all} 找两窗交集，\texttt{any} 找并集。\texttt{allclose} 检查所有格的权重和在数值容差内是否符合预期，窗内为 1，窗外为 0。}{\texttt{all} finds the intersection, \texttt{any} the union. \texttt{allclose} checks that weights sum to one inside the union and zero outside, within numerical tolerance.}}
+\end{frame}
+
+\begin{frame}{\B{利用单光子簇射模板分解重叠簇射}{Resolving overlapping showers with photon templates}}
+\paircols{.56}{\imagecap{fig/overlay}{两个独立光子叠加。上图为各格沉积与两份模板的拟合贡献，下图为实测沉积减去拟合总量。}{Two overlaid photons. Fitted contributions per cell above, observed minus fitted total below.}}{\smalltext
+\B{从 5,751 个训练光子提取归一化的 $5\times5$ 横向能量分布。按质心偏移、能量和边界位置为每个峰选取最接近的 32 份模板并求平均。}{Build normalized $5\times5$ maps from 5,751 photons. For each peak, average 32 neighbors in centroid offset, energy and edge position.}
+\[E_i^{\rm fit}=A_1T_{1i}+A_2T_{2i},\quad A_j\ge0\]
+\B{在两个 $3\times3$ 窗口的并集内拟合，再按两份模板的贡献比例分配每格实测沉积。}{Fit the union of the two $3\times3$ windows and split each measured deposit in proportion to the fitted contributions.}
+\gap\key{\B{384 个共享沉积的叠加事例中，第一簇能量分配的平均绝对误差从 27.68 降至 18.07 MeV。}{In 384 overlapping pairs, the first cluster's mean absolute error falls from 27.68 to 18.07 MeV.}}}
+\end{frame}
+
+\begin{frame}{\B{双模板拟合对中性 $\pi$ 介子重建的影响}{Two-template fits in simulated $\pi^0$ decays}}
+\paircols{.55}{\imagecap{fig/pi0}{10 GeV $\pi^0$ 的双模板拟合。下图为逐格沉积残差，单位 MeV。}{Two-template fit to a 10 GeV $\pi^0$ event. Residuals below in MeV per cell.}}{\smalltext
+\B{对同一批 8,253 个候选替换能量分配方法，保留原来的双峰和单光子刻度。}{Change the energy assignment for the same 8,253 candidates, keeping peaks and calibration fixed.}
+\gap
+\begin{tabular}{@{}lr@{}}\toprule
+\B{双模板减原方法}{Fit $-$ baseline}&\B{变化量}{Change}\\\midrule
+\B{双匹配数}{Matched pairs}&0\\
+\B{中位数}{Median} [MeV]&$-0.289\pm0.026$\\
+$w_{68}$ [MeV]&$+0.055\pm0.029$\\\bottomrule
+\end{tabular}
+\gap\B{两种方法均双匹配 8,251 例。质量半宽没有缩小，保留近邻分配，等距时按峰高分配。}{Both methods match 8,251 pairs. The width does not improve. Keep the nearer center and split ties by peak height.}
+\capline{固定模板与刻度，500 次配对重采样。}{500 paired resamples at fixed templates and calibration.}}
+\end{frame}
+
+\begin{frame}{\B{$5\times5$ 窗口内的共享能量分配}{Sharing deposits between $5\times5$ windows}}
+\smalltext\B{将两份独立单光子读出逐格相加。1,405 个双簇候选中，1,042 个候选的两个 $5\times5$ 窗口共有非零沉积。用叠加前的读出检查能量归属。}{Add two independent photons cell by cell. Of 1,405 pairs, 1,042 share deposits in $5\times5$ windows. The input maps identify the source of each contribution.}
+\gap\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+\B{共享格处理}{Assignment}&\B{每簇平均绝对误差}{Mean absolute error} [MeV]&\B{能量比平均绝对偏差}{Mean absolute ratio error}\\\midrule
+\B{两窗独立求和}{Independent sums}&236.74&0.1867\\
+\B{平均分配}{Equal split}&98.02&0.1357\\
+\key{\B{近邻分配，等距按峰高}{Nearest, ties by height}}&\key{16.29}&\key{0.0095}\\\bottomrule
+\end{tabular}
+\gap\B{能量比取同一中心的 $E_{3\times3}/E_{5\times5}$，与两个孤立光子在相同窗口中的比值逐簇比较。}{Compare $E_{3\times3}/E_{5\times5}$ with each isolated photon using the same centers.}
+\gap\capline{10 GeV $\pi^0$ 样本的 8,253 个候选中，315 个在 $3\times3$ 窗口共享沉积，7,468 个在 $5\times5$ 窗口共享沉积。}{Among 8,253 simulated $\pi^0$ candidates, 315 share deposits in $3\times3$ windows and 7,468 in $5\times5$ windows.}
+\end{frame}
+
+\begin{frame}{\B{如何判断两个光子都被正确重建？}{Matching both reconstructed showers to true photons}}
+\paircols{.446}{
+\key{\B{共同有效的候选}{Common valid candidates}}\gap
+\begin{listingbox}
+\code{use = selected.copy()}
+\code{use[selected] = common}
+\end{listingbox}
+\gap
+\(\begin{array}{rl}
+\texttt{selected}&[1,0,1,1]\\
+\texttt{common}&[1,0,1]\\
+\texttt{use}&[1,0,0,1]
+\end{array}\)
+\gap\smalltext\B{\texttt{selected} 标出全表中通过双簇门槛的事例。\texttt{common} 在候选中检查三套刻度的能量为正且有限、位置有限。\texttt{use} 将结果映回全表。}{\texttt{selected} flags pairs in the full table. \texttt{common} checks finite, positive energies and finite positions for all three calibrations on selected rows. \texttt{use} maps the result back.}
+}{\smalltext
+\key{\B{重建质心与真实入射点的距离}{Centroid to true impact distance}}
+\[d_{ij}=|\boldsymbol r_{c,i}-\boldsymbol r_{0,j}^{\rm true}|\]
+\B{比较两种配对，选取较大距离更小的一种。两个光子都要射入前表面，两个距离都要小于一个单元格边长。}{Choose the pairing with the smaller maximum distance. Both rays must hit the face and both distances must be below one cell width.}
+\[\min[\max(d_{11},d_{22}),\max(d_{12},d_{21})]<40.4\,{\rm mm}\]
+\gap\key{\B{真值匹配用于评定效率。质量谱包含全部 8,253 个候选。}{Matching evaluates efficiency. The spectrum uses all 8,253 candidates.}}}
+\end{frame}
+
+\begin{frame}{\B{双光子的几何接受度}{Geometric acceptance for both photons}}
+\paircols{.455}{
+\B{从固定顶点沿光子真值动量方向投影到前表面。}{Project each true photon momentum from the fixed vertex to the front face.}
+\[(x_0,y_0)=5000\,{\rm mm}\,\frac{(p_x,p_y)}{p_z}\]
+\B{对两个光子分别要求}{Require for each photon}
+\[p_z>0,\quad |x_0|,|y_0|<202\,{\rm mm}.\]
+}{\smalltext\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+\B{入射光子数}{Photons inside}&\B{生成事例}{Generated}&\B{双簇候选}{Candidates}\\\midrule
+0&0&0\\1&1,594&2\\2&8,406&8,251\\\midrule
+\B{合计}{Total}&10,000&8,253\\\bottomrule
+\end{tabular}
+\gap\B{两个光子都入射的事例占 \key{84.06\%}。其中 \key{98.16\%} 通过双簇筛选和真值匹配，占全部生成事例的 \key{82.51\%}。}{Both photons hit the face in \key{84.06\%} of decays. Of these, \key{98.16\%} pass selection and matching, or \key{82.51\%} of all decays.}}
+\capline{10 GeV $\pi^0$ 沿量能器中心轴入射，50 个 ROOT 分片共 10,000 例。}{10 GeV $\pi^0$ mesons along the central axis, 10,000 decays in 50 ROOT files.}
+\end{frame}
+\begin{frame}{\B{每簇 100 MeV 的门槛保留了多少软光子？}{How many soft photons survive a 100 MeV threshold?}}
+\centering
+\B{对两簇的原始 PS + ECAL 沉积同时设下限，抑制簇射尾部的假次峰。}{Threshold both raw PS + ECAL sums to suppress secondary peaks in shower tails.}
+\gap
+\begin{tabular}{@{}lrrr@{}}\toprule
+\B{每簇下限}{Minimum per cluster}&50 MeV&\key{100 MeV}&150 MeV\\\midrule
+\B{$\pi^0$ 候选 / 10,000}{Candidates / 10,000}&8342&\key{8253}&7969\\
+\B{双匹配，软光子低于 1 GeV / 329}{Soft photon below 1 GeV, matched / 329}&277&\key{208}&36\\
+\B{误重建双光子 / 1,000}{Split single photons / 1,000}&3&\key{1}&0\\\bottomrule
+\end{tabular}
+\gap
+\B{门槛从 100 提至 150 MeV，误重建为双光子的单光子事例减少 1 个，软光子组少 172 个双匹配。}{From 100 to 150 MeV, one fewer control photon splits and 172 fewer soft pairs match.}
+\gap\sub{\B{软光子组要求两条真值射线都入射。单光子对照来自 10 GeV 窄角预留检验样本。}{Soft pairs require both rays inside. The control uses held-out 10 GeV photons.}}
+\end{frame}
+
+\begin{frame}{\B{提高双簇门槛会改变质量谱的样本组成}{The threshold changes the selected sample}}
+\paircols{.633}{\plot{selection/scan}}{
+\B{提高能量门槛可以减少单光子事例中误重建双光子的情况，也会损失部分真实的低能光子。}{Raising the threshold suppresses false pairs but loses genuine soft photons.}
+\gap\B{从 50 到 100 MeV，少收 86 个双匹配事例和 3 个未匹配候选。}{From 50 to 100 MeV, 86 matched and 3 unmatched candidates leave the sample.}
+\gap\sub{\B{下排分别统计未匹配候选和误重建双光子。}{Bottom panels count unmatched candidates and split single photons.}}
+}
+\end{frame}
+
+\area{备份　粒子鉴别}{Backup / Particle identification}
+
+\begin{frame}{\B{PS 与 ECAL 的沉积比能否区分电磁簇射和强子簇射？}{How well does the preshower fraction reject pions?}}
+\paircols{.54}{\imagecap{pid/ps}{原有 50 GeV 检验样本。虚线为 PS 与 ECAL 沉积比的两个界限。}{Original 50 GeV test data. Dashed lines bound the PS-to-ECAL ratio window.}}{
+\B{电磁簇射可以从铅转换层开始。若 ECAL 沉积很小，强子也可能有较大的 PS 相对沉积。}{EM showers can start in the converter. A small ECAL deposit can also produce a large ratio for a pion.}
+\[0.55\%\le E_{\rm PS}/E_{\rm ECAL}<4.2\%\]
+\B{34.5\% 的光子落在窗外。通过筛选的事例再用 SPD 的 3.1 MeV 阈值判别。}{The window rejects 34.5\% of photons. Apply the 3.1 MeV SPD cut to those passing.}
+\gap\key{\B{三类平均识别效率为 65.83\%。}{Mean three-class efficiency is 65.83\%.}}}
+\end{frame}
+
+\begin{frame}{\B{不同能量下的 SPD 判别阈值}{SPD thresholds at five energies}}
+\centering\smalltext
+\B{新增样本中，按能点扫描 0 至 10 MeV，步长 0.1 MeV。两类效率等权，并列时选取较低阈值。}{Scan 0 to 10 MeV in 0.1 MeV steps at each new energy. Weight both classes equally and take the lower threshold in a tie.}
+\gap
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+GeV&\B{阈值}{Cut} [MeV]&\B{光子零沉积}{Zero SPD for $\gamma$}&$\epsilon_\gamma$&$\epsilon_e$&\B{平均效率}{Mean}\\\midrule
+5&2.3&43.6\%&94.0\%&99.7\%&96.85\%\\
+10&2.3&26.9\%&87.5\%&100.0\%&93.75\%\\
+20&2.5&18.4\%&83.0\%&98.4\%&90.70\%\\
+50&3.2&8.8\%&70.5\%&93.5\%&82.00\%\\
+100&4.3&3.1\%&65.6\%&92.0\%&78.80\%\\\bottomrule
+\end{tabular}
+\gap\B{能量越高，光子事例在 SPD 中没有沉积的比例越小。五档一起优化得到 2.4 MeV。}{The fraction of photons with no SPD deposit decreases with energy. A pooled scan gives 2.4 MeV.}
+\capline{每档每类 1,000 个预留检验事例。原有 50 GeV 样本的 3.1 MeV 来自另一批训练光子和电子。}{1,000 test events per class and energy. The original 3.1 MeV threshold used an independent 50 GeV training sample.}
+\end{frame}
+
+\begin{frame}{\B{不同横向簇射变量的鉴别能力}{Discriminating power of transverse shower observables}}
+\smalltext\B{单粒子事例中，横向二阶矩用整张 PS + ECAL 能量图计算。能量比取同一最大格周围的窗口。}{The second moment uses the full PS + ECAL map of each single particle. All windows share the hottest cell.}
+\par\centering
+$M_2=\sum_i E_i|\boldsymbol r_i-\overline{\boldsymbol r}|^2/\sum_i E_i$\qquad
+$\max\,(\epsilon_{\rm EM}+1-\epsilon_{\pi^+\to{\rm EM}})/2$
+\widefig{pid/shape}{4.08cm}
+\capline{新增 50 GeV 检验样本。左图为能量比，中图为 ECAL 沉积与二阶矩（1k 以上为对数轴），虚线为联合筛选边界。右图为单变量 ROC 曲线，越靠左上角越好。}{New 50 GeV test data. Energy ratio, second moment (log above 1k) versus ECAL with joint cuts, and individual ROC curves. Higher and further left is better.}
+\end{frame}
+
+\begin{frame}{\B{ECAL 总沉积的判别阈值依赖入射能量}{The ECAL threshold depends on beam energy}}
+\paircols{.54}{\imagecap{pid/ecal}{原有 50 GeV 样本的 ECAL 原始沉积，虚线为 8 GeV 下限。}{Raw ECAL deposits at 50 GeV in the original sample. The dashed line marks 8 GeV.}}{
+\B{50 GeV 电磁粒子的 ECAL 沉积集中在 8--9 GeV。原有样本中，1,000 个正 $\pi$ 介子只有 6 个通过 8 GeV 下限。}{At 50 GeV the EM deposits cluster around 8--9 GeV. Only 6 of 1,000 test pions pass 8 GeV in the original sample.}
+\gap\B{将这个下限直接用于新增的 5、10、20 GeV 样本，三个能点的光子和电子全部被排除。}{At 5, 10 and 20 GeV, this same cut rejects every test photon and electron in the new data.}}
+\end{frame}
+
+\begin{frame}{\B{一个固定的判别条件能否覆盖五个能点？}{One selection across five energies}}
+\smalltext
+\paircols{.49}{\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+\B{变量}{Variable}&\B{逐档}{Per energy}&\B{统一}{Pooled}\\\midrule
+PS / ECAL&67.35\%&62.25\%\\
+$1\times1\,/\,3\times3$&72.39\%&71.45\%\\
+$3\times3\,/\,5\times5$&89.12\%&86.09\%\\
+ECAL&89.44\%&74.26\%\\
+$M_2$&89.89\%&87.86\%\\
+\key{$M_2$ + ECAL}&\key{91.94\%}&\key{89.09\%}\\\bottomrule
+\end{tabular}
+\capline{接 SPD 后的三类平均效率。三类粒子和五档能量各自等权。}{Three-class efficiency after SPD, averaged equally over species and energies.}
+}{\smalltext
+\key{\B{逐档选择需要已知束流能量}{Local cuts assume known beam energy}}
+\par\B{在 5、10、20、50、100 GeV，单独筛选 ECAL 沉积的下限依次为 0.720、1.499、3.130、8.001、16.427 GeV。}{For 5, 10, 20, 50 and 100 GeV, the ECAL-only thresholds are 0.720, 1.499, 3.130, 8.001 and 16.427 GeV.}
+\gap\key{\B{五档共用的组合条件}{Pooled selection}}
+\par $674.53\le M_2<1680.22$ mm$^2$\par
+$E_{\rm ECAL}\ge0.650$ GeV\par
+$t_{\rm SPD}=2.4$ MeV
+\gap\B{加入横向展宽后，统一阈值的平均效率提高了 14.83 个百分点。}{Adding the transverse spread gains 14.83 percentage points with pooled cuts.}}
+\end{frame}
+
+\begin{frame}{\B{50 GeV 光子、电子和正 $\pi$ 介子的鉴别结果}{Photon, electron and pion identification at 50 GeV}}
+\paircols{.48}{\imagecap{pid/original50}{原有 50 GeV 预留检验样本。行表示真值，列表示分类结果。每类 1,000 例。}{Original 50 GeV test set. Rows are true species and columns are predictions, 1,000 events per row.}}{
+\B{ECAL 总沉积低于 8 GeV 时判为正 $\pi$ 介子。其余事例用 SPD 的 3.1 MeV 阈值区分光子和电子。}{Classify deposits below 8 GeV in ECAL as pions. Split the others at 3.1 MeV in the SPD.}
+\gap\B{三类识别效率分别为 70.5\%、96.1\%、99.4\%。340 个误判中，291 个是光子被判为电子。}{Efficiencies are 70.5\%, 96.1\% and 99.4\%. Of 340 errors, 291 are photons classified as electrons.}
+\gap\key{\B{三类平均识别效率为 88.67\%。}{Mean three-class efficiency is 88.67\%.}}}
+\end{frame}
+
+\begin{frame}{\B{固定电磁粒子接受率目标后的强子误判率}{Pion misidentification at a target EM acceptance of 95\%}}
+\centering\smalltext
+\B{新增样本每档取 400 个电磁验证事例，选择能保留至少 380 例的最高 ECAL 下限，再在独立检验样本上评定实际接受率。}{At each new energy, choose the highest ECAL threshold retaining at least 380 of 400 validation EM events. Measure acceptance on independent test events.}
+\gap
+\begin{tabular}{@{}rrrr@{}}\toprule
+\B{束流}{Beam} [GeV]&\B{ECAL 下限}{ECAL cut} [GeV]&\B{电磁接受率}{EM acceptance}&\B{正 $\pi$ 介子误判率}{Pion misidentification}\\\midrule
+5&0.734&91.80\%&15.9\%\\
+10&1.547&93.00\%&6.5\%\\
+20&3.227&94.40\%&1.5\%\\
+50&8.306&96.05\%&0.4\%\\
+100&16.918&94.30\%&0.1\%\\\bottomrule
+\end{tabular}
+\gap\B{相同的接受率目标下，低能正 $\pi$ 介子更容易通过电磁筛选。}{At the same target acceptance, lower-energy pions pass the EM selection more often.}
+\end{frame}
+
+\area{备份　能量与位置}{Backup / Energy and position}
+\begin{frame}{\B{位置刻度前后，各区域的位置误差有多大？}{Position errors before and after each correction}}
+\paircols{.46}{\imagecap{fig/residual}{宽角光子位置刻度前后的坐标残差。表中按真实入射位置分区。}{Coordinate residuals for wide-angle photons. Regions use true impact coordinates.}}{\footnotesize
+\begin{tabular}{@{}lrrr@{}}\toprule
+\B{每轴 RMSE [mm]}{RMSE per axis [mm]} & \B{内区}{Interior} & \B{外圈}{Outer ring} & \B{全部}{All}\\\midrule
+\B{原始质心}{Raw centroid}&6.38&8.65&7.25\\
+\B{线性缩放}{Linear scale}&5.86&9.22&7.22\\
+\B{线性 + 两阶正弦}{Scale + sines}&\key{4.08}&9.27&6.40\\
+\B{再加分段线性项}{Add edge terms}&3.87&\key{6.48}&\key{4.94}\\\bottomrule
+\end{tabular}
+\gap\smalltext\B{比较同一批 1,665 个光子。周期修正主要改善内区的位置测量，分段线性修正进一步减小外圈误差。}{For the same 1,665 photons, sine terms improve the interior and the piecewise linear correction reduces edge errors.}}
+\end{frame}
+\begin{frame}{\B{位置刻度的线性系数对应约 152 mm 的等效深度}{The fitted slope implies an effective depth of 152 mm}}
+\centering
+\(\displaystyle f(u)=a\,u/p+b_1\sin(2\pi u/p)+b_2\sin(4\pi u/p)
++\operatorname{sgn}(u)\sum_j c_j\frac{(|u|-t_j)_+}{10\ {\rm mm}}\)
+\gap
+\begin{tabular}{rrrrrr}\toprule
+$a$&$b_1$&$b_2$&$c_{155}$&$c_{170}$&$c_{177}$\\\midrule
+39.205&$-6.247$&1.471&1.555&$-2.217$&31.135\\\bottomrule
+\end{tabular}
+\gap\sub{\B{系数均用 mm。$t_j=155,170,177$ mm，$(v)_+=\max(v,0)$。}{Coefficients in mm. $t_j=155,170,177$ mm and $(v)_+=\max(v,0)$.}}
+\gap
+\[\frac{a}{p}\simeq\frac{L}{L+d_{\rm eff}}\quad\Rightarrow\quad
+ d_{\rm eff}=5000\left(\frac{40.4}{39.205}-1\right)\ {\rm mm}\simeq 152\ {\rm mm}\]
+\B{等效深度来自横向响应的平均缩放。逐事例的位置由完整函数给出。}{The transverse scale gives an effective depth. The full map predicts each impact.}
+\end{frame}
+\begin{frame}{\B{如何估计能量分辨率的统计误差？}{Estimating the statistical error on energy resolution}}
+\paircols{.49}{
+\key{\B{每个能点独立重采样}{Bootstrap each energy separately}}\gap
+\B{每个能点有 1,000 个预留检验光子。固定线性能标，从同一档有放回地抽取 1,000 例，重新确定拟合区间并拟合峰位和宽度。}{Keep the energy scale fixed. At each point, draw 1,000 photons with replacement from the 1,000 test photons. Redefine the window and refit the peak and width.}
+}{
+\key{\B{由重复测量估计误差棒}{Error bars from repeated fits}}
+\[R_b=\frac{\sigma_b}{\mu_b},\qquad
+\delta R=\sqrt{\frac{\sum_{b=1}^{200}(R_b-\bar R)^2}{199}}\]
+\B{重复 200 次，用分辨率的样本标准差估计误差棒，三项式拟合权重为 $1/(\delta R)^2$。}{Use the standard deviation of 200 estimates for the error bar and weight the resolution fit by $1/(\delta R)^2$.}
+\gap\key{\B{1 GeV 光子}{1 GeV photons}\quad $(10.10\pm0.32)\%$}}
+\end{frame}
+
+\begin{frame}{\B{宽角光子按能量分别做位置刻度，能改善多少？}{Separate wide-angle fits gain 0.039 mm}}
+\showplot{position/wide}{
+\B{训练与预留检验分片固定。用已知的 1、2、5 GeV 束流能量各拟合一套六参数函数。}{Keep the same shards and fit six coefficients separately at 1, 2 and 5 GeV.}
+\gap\key{\B{每轴 RMSE}{RMSE per axis}}\par
+$4.943\to4.904$ mm
+\gap\B{1 GeV 的变化最大，$6.314\to6.247$ mm。}{The largest change is at 1 GeV, from 6.314 to 6.247 mm.}
+\gap\sub{\B{固定拟合，配对重采样得到差值的 95\% 区间 $[-0.063,-0.015]$ mm。}{Paired 95\% interval at fixed fits: $[-0.063,-0.015]$ mm.}}
+}
+\end{frame}
+
+\begin{frame}{\B{中央区域的位置修正是否依赖光子能量？}{Energy dependence of the central correction}}
+\showplot{position/narrow}{
+\B{10 mrad 锥束的前表面半径约 50 mm。用窄角训练样本拟合线性项与两阶正弦项。}{The 10 mrad beam covers a 50 mm radius. Refit the linear term and both harmonics on narrow photons.}
+\gap\key{\B{八档共用系数与各档独立拟合}{Pooled and separate fits}}\par
+$2.647\to2.582$ mm
+\gap\sub{\B{每档预留检验样本 1,000 例。正式宽角函数在相同 8,000 例上给出 2.705 mm。}{1,000 test photons per energy. Applying the wide-angle map to the same 8,000 gives 2.705 mm.}}
+}
+\end{frame}
+
+\begin{frame}{\B{联合刻度主要改善边缘光子的能量响应}{Joint calibration changes the edge response}}
+\paircols{.46}{
+\key{\B{同一批 1,751 个训练光子}{The same 1,751 training photons}}\gap
+\B{用真实入射位置划分内区、边和角。重建时，根据簇射质心、最外行和最外列的能量占比及重建能量，连续调整修正量。}{True impacts define the evaluation regions. The correction varies continuously with centroid, outer row and column fractions and reconstructed energy.}
+\gap\sub{\B{能量调制超出 1--5 GeV 时取端点值。}{Log-energy modulation is clamped to 1--5 GeV.}}
+}{
+\B{宽角预留检验样本的每轴 RMSE 从 4.94 到 4.83 mm。能量中位偏差随位置变化更大。}{Wide-angle RMSE changes from 4.94 to 4.83 mm. Median energy bias depends strongly on position.}
+\gap\small
+\begin{tabular}{@{}lrr@{}}\toprule
+\B{区域}{Region}&\B{分开}{Separate}&\B{联合}{Joint}\\\midrule
+\B{内区}{Interior}&$-0.15\%$&$+0.14\%$\\
+\B{边}{Side}&$-11.69\%$&$+0.89\%$\\
+\B{角}{Corner}&$-36.21\%$&$-5.96\%$\\\bottomrule
+\end{tabular}
+}
+\end{frame}
+
+\begin{frame}{\B{联合刻度对双光子质量重建的影响}{Effect of joint calibration on the diphoton mass}}
+\centering
+\begin{tabular}{@{}llrr@{}}\toprule
+\B{能量}{Energy}&\B{位置}{Position}&\B{中位数}{Median} [MeV]&$w_{68}$ [MeV]\\\midrule
+\key{\B{线性能标}{Linear}}&\key{\B{独立位置函数}{Separate}}&\key{135.12}&\key{5.87}\\
+\B{线性能标}{Linear}&\B{联合}{Joint}&135.10&5.80\\
+\B{联合}{Joint}&\B{独立位置函数}{Separate}&135.71&6.03\\
+\B{联合}{Joint}&\B{联合}{Joint}&135.62&5.98\\\bottomrule
+\end{tabular}
+\gap
+\B{8,253 个候选中，单换位置使中位数移动 $-0.02$ MeV。单换能量使它移动 $+0.59$ MeV。}{For 8,253 candidates, changing position alone shifts the median by $-0.02$ MeV. Changing energy alone shifts it by $+0.59$ MeV.}
+\end{frame}
+
+\begin{frame}{\B{三种刻度方案下的双光子质量峰}{Diphoton mass peaks under three calibrations}}
+\widefig{review/mass}{5.03cm}
+\capline{从左至右为原始质心、独立位置刻度、联合刻度。三图使用相同的 8,253 个候选，分别以中位数 $\pm2.5w_{68}$ 定窗。下图为观测数减高斯逐箱预期。}{Raw centroid, separate calibration and joint calibration for the same 8,253 candidates. Each fit uses its own median $\pm2.5w_{68}$. Lower panels show observed minus expected counts.}
+\smallskip\centering\smalltext
+\B{三种方案的高斯峰宽分别为 9.39、5.79、5.88 MeV。原始质心的残差有明显的系统性起伏。}{Gaussian widths are 9.39, 5.79 and 5.88 MeV. The raw-centroid fit shows systematic residuals.}
+\end{frame}
+
+\begin{frame}{\B{低质量尾部的光子多落在边缘}{Edge impacts are common in the low-mass tail}}
+\smalltext
+\B{固定独立刻度的质量窗口 120.45--149.78 MeV，逐例比较同一批候选。}{Keep the separate-calibration window fixed at 120.45--149.78 MeV and compare the same candidates event by event.}
+\gap\centering
+\begin{tabular}{@{}lrrr@{}}\toprule
+\B{刻度方法}{Calibration}&\B{低侧}{Below}&\B{窗内}{Inside}&\B{高侧}{Above}\\\midrule
+\B{独立刻度}{Separate}&205&7,992&56\\
+\B{联合刻度}{Joint}&95&7,923&235\\
+\B{仅最外圈种子使用联合刻度}{Joint only for outer seeds}&106&7,904&243\\\bottomrule
+\end{tabular}
+\gap\raggedright
+\B{在 203 个双匹配低质量事例中，127 个至少有一个光子射入最外圈。这 127 例中，低能光子的重建能量与真值之比的中位数为 0.767，联合刻度后为 0.925，有 98 个事例回到原质量窗口。}{Of 203 matched low-mass pairs, 127 have at least one edge impact. In this group the softer photon's median reconstructed-to-true energy ratio rises from 0.767 to 0.925. Joint calibration returns 98 events to the original window.}
+\gap\key{\B{联合刻度减小了低质量尾部，同时增加了高质量侧的事例数。}{Joint calibration shortens the low tail while populating the high side.}}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,289 @@
+{
+  "labels": [
+    "gamma",
+    "electron",
+    "piplus"
+  ],
+  "zero_ecal": {
+    "train": [
+      0,
+      0,
+      0
+    ],
+    "test": [
+      0,
+      0,
+      0
+    ]
+  },
+  "spd_ratio": {
+    "spd_threshold_MeV": 3.1,
+    "ratio_low": 0.0055,
+    "ratio_high": 0.042,
+    "ecal_threshold_GeV": 0.0,
+    "train_macro_efficiency": 0.6720000000000002,
+    "counts": [
+      [
+        417,
+        238,
+        345
+      ],
+      [
+        38,
+        833,
+        129
+      ],
+      [
+        128,
+        147,
+        725
+      ]
+    ],
+    "fractions": [
+      [
+        0.417,
+        0.238,
+        0.345
+      ],
+      [
+        0.038,
+        0.833,
+        0.129
+      ],
+      [
+        0.128,
+        0.147,
+        0.725
+      ]
+    ],
+    "macro_efficiency": 0.6583333333333333
+  },
+  "spd_ratio_ecal": {
+    "spd_threshold_MeV": 3.1,
+    "ratio_low": 0.0,
+    "ratio_high": 0.079,
+    "ecal_threshold_GeV": 8.0,
+    "train_macro_efficiency": 0.8793333333333334,
+    "counts": [
+      [
+        705,
+        291,
+        4
+      ],
+      [
+        38,
+        961,
+        1
+      ],
+      [
+        0,
+        6,
+        994
+      ]
+    ],
+    "fractions": [
+      [
+        0.705,
+        0.291,
+        0.004
+      ],
+      [
+        0.038,
+        0.961,
+        0.001
+      ],
+      [
+        0.0,
+        0.006,
+        0.994
+      ]
+    ],
+    "macro_efficiency": 0.8866666666666667
+  },
+  "spd_ecal": {
+    "spd_threshold_MeV": 3.1,
+    "ratio_low": 0.0,
+    "ratio_high": null,
+    "ecal_threshold_GeV": 8.0,
+    "train_macro_efficiency": 0.8793333333333334,
+    "counts": [
+      [
+        705,
+        291,
+        4
+      ],
+      [
+        38,
+        961,
+        1
+      ],
+      [
+        0,
+        6,
+        994
+      ]
+    ],
+    "fractions": [
+      [
+        0.705,
+        0.291,
+        0.004
+      ],
+      [
+        0.038,
+        0.961,
+        0.001
+      ],
+      [
+        0.0,
+        0.006,
+        0.994
+      ]
+    ],
+    "macro_efficiency": 0.8866666666666667
+  },
+  "rejected_by_ratio_after_ecal": {
+    "train": [
+      0,
+      0,
+      0
+    ],
+    "test": [
+      0,
+      0,
+      0
+    ]
+  },
+  "spd_only_binary": {
+    "spd_threshold_MeV": 3.1,
+    "train_macro_efficiency": 0.8235,
+    "counts": [
+      [
+        709,
+        291
+      ],
+      [
+        39,
+        961
+      ]
+    ],
+    "train_counts": [
+      [
+        695,
+        305
+      ],
+      [
+        48,
+        952
+      ]
+    ],
+    "macro_efficiency": 0.835,
+    "other_train_optima": [
+      {
+        "spd_threshold_MeV": 3.3,
+        "train_macro_efficiency": 0.8235,
+        "counts": [
+          [
+            726,
+            274
+          ],
+          [
+            67,
+            933
+          ]
+        ],
+        "train_counts": [
+          [
+            724,
+            276
+          ],
+          [
+            77,
+            923
+          ]
+        ],
+        "macro_efficiency": 0.8295
+      }
+    ]
+  },
+  "train_counts": {
+    "spd_ratio": [
+      [
+        429,
+        241,
+        330
+      ],
+      [
+        45,
+        854,
+        101
+      ],
+      [
+        119,
+        148,
+        733
+      ]
+    ],
+    "spd_ratio_ecal": [
+      [
+        694,
+        304,
+        2
+      ],
+      [
+        48,
+        950,
+        2
+      ],
+      [
+        0,
+        6,
+        994
+      ]
+    ],
+    "spd_ecal": [
+      [
+        694,
+        304,
+        2
+      ],
+      [
+        48,
+        950,
+        2
+      ],
+      [
+        0,
+        6,
+        994
+      ]
+    ]
+  },
+  "test_medians": {
+    "gamma": [
+      1.7208528694634078,
+      0.012602201608069913,
+      8.617363838947808
+    ],
+    "electron": [
+      5.790862663660658,
+      0.025733587825059547,
+      8.526682048057186
+    ],
+    "piplus": [
+      3.274165761236613,
+      0.01508305036990397,
+      2.0076181559525295
+    ]
+  },
+  "test_zero_spd": [
+    77,
+    0,
+    0
+  ],
+  "test_zero_ratio": [
+    13,
+    0,
+    0
+  ]
+}

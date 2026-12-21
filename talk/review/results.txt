@@ -1,0 +1,47 @@
+0/1/2 photons inside, all and selected [   0 1594 8406] [   0    2 8251] 8251
+Raw centroid window 114.3005482025667 161.17204664281786 N, mu, sigma, low, high 8121 138.36506807814794 9.386446220634163 71 61 Pearson 147.30357834721835 21
+Calibrated position window 120.44658687068802 149.78466120056936 N, mu, sigma, low, high 7992 135.1719690132659 5.794021582431187 205 56 Pearson 35.02876936211348 21
+Joint calibration window 120.68011255367485 150.56561377900397 N, mu, sigma, low, high 7944 135.53834009856314 5.8774281352597315 100 209 Pearson 26.02242411526545 21
+all 8251 edge,soft<2,shared 672 2208 313 medians E sum, corrected, soft, mass, alt,joint,energy factor,angle factor [ 10.0516  10.0704   2.94   135.1161 135.7065 135.6251   1.0042   0.997 ] above cut alt/joint 8146 8158 in window joint 7923
+tail 205 edge,soft<2,shared 129 172 4 medians E sum, corrected, soft, mass, alt,joint,energy factor,angle factor [  9.6951   9.7843   1.146  116.7709 120.1499 120.9012   0.882    0.9749] above cut alt/joint 98 110 in window joint 110
+matched tail 203 edge,soft<2,shared 127 170 2 medians E sum, corrected, soft, mass, alt,joint,energy factor,angle factor [  9.7      9.7856   1.1495 116.8583 120.1536 120.9338   0.8804   0.9755] above cut alt/joint 98 110 in window joint 110
+tail edge 127 edge,soft<2,shared 127 127 0 medians E sum, corrected, soft, mass, alt,joint,energy factor,angle factor [  9.7623   9.9145   1.0729 115.4734 125.8039 127.6278   0.8742   0.9755] above cut alt/joint 92 98 in window joint 98
+tail inner 76 edge,soft<2,shared 0 43 2 medians E sum, corrected, soft, mass, alt,joint,energy factor,angle factor [  9.5189   9.5269   1.743  118.0578 118.4063 118.5515   0.9004   0.9758] above cut alt/joint 6 12 in window joint 12
+peak 7992 edge,soft<2,shared 541 2013 311 medians E sum, corrected, soft, mass, alt,joint,energy factor,angle factor [ 10.0576  10.0742   2.9797 135.2567 135.8042 135.7446   1.005    0.9973] above cut alt/joint 7992 7992 in window joint 7801
+energy deficient 13 edge,soft<2,shared 1 5 0 medians E sum, corrected, soft, mass, alt,joint,energy factor,angle factor [  8.4055   8.4057   2.6617 112.1228 113.4782 114.2308   0.8378   0.9791] above cut alt/joint 2 2 in window joint 2
+tails all, energy only, joint; new joint entries, unmatched low 205 107 95 0 2
+energy <9 before after, low mass with <9 15 15 13
+tail matched edge vs inner totals 672 7579
+edge tail soft photon E reco/true, joint; mass below/in/above; energy dominates 0.7668479837504384 0.9254064491770108 29 98 0 123
+inner tail soft photon E reco/true, joint; mass below/in/above; energy dominates 0.833226987390265 0.8360180720952212 64 12 0 66
+matched peak soft photon E reco/true, joint; mass below/in/above; energy dominates 1.005581714269119 1.01201461277221 0 7801 191 3457
+joint above fixed window, low to high, low to window 235 0 110
+low before -> after <9 GeV 15
+3 unshared windows n, shared, MAE both, peak1, sum bias 1405 384 62.93004388441324 56.4656733225003 123.26071850687606
+3 equal n, shared, MAE both, peak1, sum bias 1405 384 38.983820055119736 38.983820055119736 3.0712194939996884e-15
+3 nearest n, shared, MAE both, peak1, sum bias 1405 384 27.67563606619912 27.67563606619912 3.918740332231607e-15
+5 unshared windows n, shared, MAE both, peak1, sum bias 1405 1042 236.74319423869073 149.5786957475454 470.39343962824825
+5 equal n, shared, MAE both, peak1, sum bias 1405 1042 98.02447114368375 98.02447114368375 1.807495292274214e-15
+5 nearest n, shared, MAE both, peak1, sum bias 1405 1042 16.2907069399531 16.2907069399531 1.320560743290045e-15
+ratio vs isolated unshared windows 2084 0.18666412676180677
+ratio vs isolated equal 2084 0.1357065474520995
+ratio vs isolated nearest 2084 0.009498164266456478
+outer seed 777 135.6684852070441 6.0267805877560505 106 243
+outer centroid 775 135.6684852070441 6.027717456049359 106 243
+peak median unaccounted, outside windows, converter, absorber, SPD MeV [1.03830e+02 8.27300e+01 3.19580e+02 7.81539e+03 6.20000e-01]
+edge low median unaccounted, outside windows, converter, absorber, SPD MeV [2.9370e+02 8.3390e+01 3.8636e+02 7.6264e+03 8.7000e-01]
+inner low median unaccounted, outside windows, converter, absorber, SPD MeV [1.38430e+02 9.44800e+01 4.89600e+02 7.60762e+03 1.50000e+00]
+sum <9 median unaccounted, outside windows, converter, absorber, SPD MeV [1285.69  208.75  492.26 6203.36   10.93]
+deficit part002.root 37 9.0 114.1 79.8 114.6 375.2 1.5
+deficit part002.root 156 7.2 109.0 434.3 2120.9 273.6 5.4
+deficit part006.root 184 8.0 79.0 208.7 1285.7 1155.4 6.7
+deficit part007.root 56 7.4 109.1 275.7 1332.2 1538.7 17.9
+deficit part010.root 34 8.4 120.8 261.6 1206.3 710.9 46.1
+deficit part013.root 53 8.4 114.8 231.0 1251.5 665.8 262.4
+deficit part022.root 28 8.8 118.2 140.7 556.1 288.5 0.6
+deficit part023.root 78 7.8 90.9 233.1 2081.9 677.9 13.9
+deficit part029.root 130 8.6 96.3 134.3 1919.0 30.0 8.4
+deficit part034.root 75 8.6 128.2 271.2 1931.5 492.3 13.5
+deficit part037.root 179 9.0 119.3 102.8 495.2 581.3 10.9
+deficit part039.root 112 8.9 112.1 73.0 776.1 343.3 2.3
+deficit part041.root 113 7.1 100.7 174.3 2810.4 312.2 17.9
