@@ -251,26 +251,64 @@ $f(u)=a\,u/p+b_1\sin(2\pi u/p)+b_2\sin(4\pi u/p)+h(u)$\quad $p=40.4$ mm
 \B{取 \key{3.1 MeV}，预留检验样本中光子识别效率为 70.9\%，电子为 96.1\%。}{At \key{3.1 MeV}, test efficiencies are 70.9\% for photons and 96.1\% for electrons.}}
 \end{frame}
 
-\begin{frame}{\B{利用簇射形状区分电磁粒子和强子}{Separating EM showers from pions}}
-\paircols{.48}{\smalltext
-\B{PS 位于铅转换层之后。用 PS 与 ECAL 的能量沉积比衡量簇射早期的相对沉积。}{The PS follows the lead converter. Its deposit relative to the ECAL measures early shower activity.}
-\widefig{review/ratio}{3.16cm}
-\capline{新增 50 GeV 样本，每类检验 1,000 例。阴影为电磁候选区间，末箱合并比值不低于 10\% 的事例。}{New 50 GeV test sample, 1,000 per class. Shading marks the EM window. The last bin includes ratios of 10\% and above.}
-\smallskip\B{光子与正 $\pi$ 介子的分布重叠。窗口保留 59.8\% 的光子，也接受 20.1\% 的正 $\pi$ 介子。}{The overlap admits 20.1\% of pions while retaining 59.8\% of photons.}
-}{\smalltext
-\B{电磁簇射的横向能量通常更集中。我们用横向二阶矩 $M_2$ 和 ECAL 总沉积筛选电磁粒子，再用 SPD 区分光子和电子。}{EM showers are typically more compact. Select them with the transverse second moment and ECAL energy, then split photons and electrons with the SPD.}
-\gap\centering\small
-\begin{tabular}{@{}lr@{}}\toprule
-\B{电磁粒子筛选变量}{EM selection}&\B{三类平均效率}{Mean efficiency}\\\midrule
-PS / ECAL &67.35\%\\
-$1\times1\,/\,3\times3$&72.39\%\\
-$3\times3\,/\,5\times5$&89.12\%\\
-\B{ECAL 总沉积}{ECAL deposit}&89.44\%\\
-\B{横向二阶矩}{Transverse moment} $M_2$&89.89\%\\
-\key{$M_2$ + ECAL}&\key{91.94\%}\\\bottomrule
-\end{tabular}
-\capline{5、10、20、50、100 GeV 分档设阈。五个能点和三类粒子等权平均。}{Separate cuts at 5, 10, 20, 50 and 100 GeV. Equal weights for energies and species.}}
+\begingroup
+\newcommand{\pidplot}[2]{\paircols{.54}{\centering\includegraphics[page=#1,width=\linewidth]{pid/four}}{\smalltext #2}}
+\renewcommand{\insertframenumber}{14A}
+\begin{frame}{\B{先用 PS 总沉积筛选电磁粒子}{Selecting EM candidates with the PS deposit}}
+\pidplot{1}{
+\B{PS 位于铅转换层之后。许多正 $\pi$ 介子穿过 PS 时只留下几 MeV 的电离沉积。}{The PS follows the lead converter. Many pions deposit only a few MeV by ionization.}
+\gap\key{\B{全层 PS 沉积下限}{Full-plane PS threshold}}
+\[E_{\rm PS}\geq 24.534\ {\rm MeV}\]
+\B{排除 83.78\% 的正 $\pi$ 介子，保留 98.68\% 的电子。部分光子在 PS 前没有转换，光子接受率为 75.26\%。}{The cut rejects 83.78\% of pions and accepts 98.68\% of electrons. Some photons reach the PS without converting. Photon acceptance is 75.26\%.}}
+\capline{5、10、20、50、100 GeV 预留检验样本，每类共 5,000 例。阴影为接受区，1 MeV 以上为对数横轴。}{Five test energies from 5 to 100 GeV, 5,000 events per species. Shading marks acceptance. Log scale above 1 MeV.}
 \end{frame}
+\renewcommand{\insertframenumber}{14B}
+\begin{frame}{\B{用九格内的横向二阶矩描述簇射宽度}{Shower width within the central nine cells}}
+\pidplot{2}{
+\B{将 PS 和 ECAL 的沉积逐格相加。以最大格为中心，在九格内计算能量加权质心 $\bar{\boldsymbol r}$。}{Add PS and ECAL deposits cell by cell. Compute the energy centroid $\bar{\boldsymbol r}$ in the nine cells around the peak.}
+\[ M_2(3{\times}3)=\frac{\sum_i E_i|\boldsymbol r_i-\bar{\boldsymbol r}|^2}{\sum_i E_i} \]
+\B{正 $\pi$ 介子的沉积既可能集中在单格内，也可能分布得很宽。单独使用二阶矩时，接受区间为}{Pions can leave a compact track or a broad shower. The accepted range is}
+\[\textcolor{sea}{[332.72,\,754.92)\ {\rm mm^2}}\]}
+\capline{五档预留检验样本，每类 5,000 例。阴影为电磁候选区间，求和只计窗口内的有效单元格。}{Five test energies, 5,000 events per species. Shading marks the EM interval. Only cells inside the detector enter the sums.}
+\end{frame}
+\renewcommand{\insertframenumber}{14C}
+\begin{frame}{\B{在同一九格内联合使用二阶矩和 PS 沉积}{Combining width and PS energy in nine cells}}
+\pidplot{3}{
+\B{即使簇射宽度相似，许多正 $\pi$ 介子在 PS 中的沉积仍然较少。}{Even at similar shower widths, many pions deposit little energy in the PS.}
+\gap\key{\B{重新确定两个变量的筛选条件}{Retune both cuts together}}
+\[286.37\le M_2(3{\times}3)<856.53\ {\rm mm^2}\]
+\[E_{\rm PS}(3{\times}3)\ge 9.9955\ {\rm MeV}\]
+\B{与单用二阶矩相比，正 $\pi$ 介子拒绝率从 79.28\% 升至 95.74\%，电磁粒子接受率从 93.78\% 降至 90.28\%。}{Pion rejection rises from 79.28\% to 95.74\% relative to width alone. EM acceptance falls from 93.78\% to 90.28\%.}}
+\capline{五档预留检验样本，每点一个事例。虚线内为电磁候选，纵轴仅计九格 PS 沉积，2 MeV 以上为对数刻度。}{Five test energies. Each dot is an event. Dashed lines bound the EM region. Nine-cell PS energy uses a log scale above 2 MeV.}
+\end{frame}
+\renewcommand{\insertframenumber}{14D}
+\begin{frame}{\B{扩大到 $5\times5$，比较中心格和外围一圈的能量占比}{Energy in the central cell and outer ring}}
+\pidplot{4}{
+\B{以同一最大格为中心，分别计算三个窗口内的 PS 与 ECAL 沉积之和。}{Sum PS and ECAL deposits in three windows around the same peak.}
+\gap\key{\B{限制中心格在九格中的占比}{Limit the central fraction}}
+\[E_{1\times1}/E_{3\times3}<0.8456\]
+\key{\B{限制外围十六格的能量占比}{Constrain the outer ring}}
+\[0.9431\le E_{3\times3}/E_{5\times5}<0.9810\]
+\B{外围沉积过多或过少的事例都落在区间外。}{This excludes both very small and very large outer deposits.}}
+\capline{五档预留检验样本，每类 5,000 例。每点一个事例，虚线框内的事例同时满足两个条件。}{Five test energies, 5,000 events per species. Each dot is an event. Events inside the dashed box pass both cuts.}
+\end{frame}
+\renewcommand{\insertframenumber}{14E}
+\begin{frame}{\B{四种电磁筛选方案共用同一个 SPD 阈值}{Four EM selections with the same SPD threshold}}
+\smalltext
+\B{我们暂时假定电磁粒子接受率和正 $\pi$ 介子拒绝率同等重要。合并五档训练样本，调节筛选条件，使两者的算术平均值尽可能大。}{We give EM acceptance and pion rejection equal weight and tune each selection to maximize their mean on pooled training events.}
+\gap
+{\centering\begin{tabular}{@{}lrrr@{}}\toprule
+\B{电磁筛选变量}{EM selection}&\B{电磁接受率}{EM acceptance} [\%]&\B{正 $\pi$ 拒绝率}{$\pi^+$ rejection} [\%]&\B{三类平均效率}{Three-class mean} [\%]\\\midrule
+\B{PS 总沉积}{Full PS deposit}&86.97&83.78&77.36\\
+$M_2(3\times3)$&93.78&79.28&80.23\\
+$M_2(3\times3)$ + $E_{\rm PS}(3\times3)$&90.28&\key{95.74}&83.47\\
+\key{\B{两个窗口能量比}{Two window ratios}}&\key{97.86}&92.18&\key{86.98}\\\bottomrule
+\end{tabular}\par}
+\gap\B{未通过筛选的事例判为正 $\pi$ 介子。通过后，SPD 总沉积低于 2.4 MeV 判为光子，其余判为电子。}{Rejected events are tagged as pions. Among accepted events, SPD deposits below 2.4 MeV indicate photons and the rest electrons.}
+\capline{预留检验样本每档每类 1,000 例。最后一列对五个能点和三类粒子的正确识别率等权平均。}{1,000 test events per species and energy. The last column averages correct identification rates equally over species and energies.}
+\end{frame}
+\endgroup
+\setcounter{framenumber}{14}
 
 \area{双光子重建}{Diphoton reconstruction}
 \begin{frame}{\B{如何从一个事例中重建两个光子？}{Reconstructing two photons in one event}}
@@ -586,49 +624,133 @@ GeV&\B{阈值}{Cut} [MeV]&\B{光子零沉积}{Zero SPD for $\gamma$}&$\epsilon_\
 \capline{每档每类 1,000 个预留检验事例。原有 50 GeV 样本的 3.1 MeV 来自另一批训练光子和电子。}{1,000 test events per class and energy. The original 3.1 MeV threshold used an independent 50 GeV training sample.}
 \end{frame}
 
-\begin{frame}{\B{不同横向簇射变量的鉴别能力}{Discriminating power of transverse shower observables}}
-\smalltext\B{单粒子事例中，横向二阶矩用整张 PS + ECAL 能量图计算。能量比取同一最大格周围的窗口。}{The second moment uses the full PS + ECAL map of each single particle. All windows share the hottest cell.}
-\par\centering
-$M_2=\sum_i E_i|\boldsymbol r_i-\overline{\boldsymbol r}|^2/\sum_i E_i$\qquad
-$\max\,(\epsilon_{\rm EM}+1-\epsilon_{\pi^+\to{\rm EM}})/2$
-\widefig{pid/shape}{4.08cm}
-\capline{新增 50 GeV 检验样本。左图为能量比，中图为 ECAL 沉积与二阶矩（1k 以上为对数轴），虚线为联合筛选边界。右图为单变量 ROC 曲线，越靠左上角越好。}{New 50 GeV test data. Energy ratio, second moment (log above 1k) versus ECAL with joint cuts, and individual ROC curves. Higher and further left is better.}
+\begin{frame}{\B{相邻簇射会改变横向二阶矩}{A nearby shower changes the transverse second moment}}
+\B{\smalltext 将两个独立光子的能量图叠加，固定重建出的两个窗口中心。对每个簇，分别用叠加图和对应的单光子图计算同一个量，比较两者的绝对差。}{\smalltext Overlay two independent photons and fix both reconstructed window centers. For each cluster, compare the same observable on the overlay and on its isolated photon map.}
+\gap
+\paircols{.56}{\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+\B{平均绝对差}{Mean absolute difference}&\B{直接求和}{Raw}&\B{分配共享格后}{Shared}\\\midrule
+\B{全图 $M_2$ [mm$^2$]}{Full map $M_2$ [mm$^2$]}&3752.43&—\\
+$M_2(3\times3)$ [mm$^2$]&71.40&31.87\\
+$M_2(5\times5)$ [mm$^2$]&732.24&81.32\\
+$E_{3\times3}/E_{5\times5}$&0.1867&0.0095\\\bottomrule
+\end{tabular}}{
+\B{全图只有一个质心，两个簇得到相同的二阶矩。局部窗口各自重算质心。}{Both clusters share the same full-map centroid and moment. Local windows have separate centroids.}
+\B{\gap 共享格归较近的窗口中心。等距时按峰高比例分配。}{\gap Assign shared cells to the closer center. Split ties in proportion to the peak heights.}}
+\gap\capline{将 1、2、5、10 GeV 的预留检验光子随机配对。1,405 对通过双簇筛选，其中 1,042 对在两个 $5\times5$ 窗口内有共享沉积。表中对这 2,084 个簇取平均。}{Randomly pair test photons at 1, 2, 5 and 10 GeV. Of 1,405 accepted pairs, 1,042 share nonzero deposits in the $5\times5$ windows. Averages cover these 2,084 clusters.}
 \end{frame}
 
+\begingroup
+\renewcommand{\insertframenumber}{34A}
+\begin{frame}{\B{5 GeV 四种筛选方案的变量分布}{Four EM selections at 5 GeV}}
+\centering\includegraphics[page=5,height=5.75cm]{pid/four}
+\capline{每类 1,000 个预留检验事例。上排为全层 PS 沉积和九格二阶矩。下排为九格联合筛选和两个能量比。阴影及虚线标出接受区。}{Top row shows PS and width alone. Bottom row shows the joint cuts. Shading and dashed boundaries mark acceptance.}
+\end{frame}
+\renewcommand{\insertframenumber}{34B}
+\begin{frame}{\B{10 GeV 四种筛选方案的变量分布}{Four EM selections at 10 GeV}}
+\centering\includegraphics[page=6,height=5.75cm]{pid/four}
+\capline{每类 1,000 个预留检验事例。上排为全层 PS 沉积和九格二阶矩。下排为九格联合筛选和两个能量比。阴影及虚线标出接受区。}{Top row shows PS and width alone. Bottom row shows the joint cuts. Shading and dashed boundaries mark acceptance.}
+\end{frame}
+\renewcommand{\insertframenumber}{34C}
+\begin{frame}{\B{20 GeV 四种筛选方案的变量分布}{Four EM selections at 20 GeV}}
+\centering\includegraphics[page=7,height=5.75cm]{pid/four}
+\capline{每类 1,000 个预留检验事例。上排为全层 PS 沉积和九格二阶矩。下排为九格联合筛选和两个能量比。阴影及虚线标出接受区。}{Top row shows PS and width alone. Bottom row shows the joint cuts. Shading and dashed boundaries mark acceptance.}
+\end{frame}
+\renewcommand{\insertframenumber}{34D}
+\begin{frame}{\B{50 GeV 四种筛选方案的变量分布}{Four EM selections at 50 GeV}}
+\centering\includegraphics[page=8,height=5.75cm]{pid/four}
+\capline{每类 1,000 个预留检验事例。上排为全层 PS 沉积和九格二阶矩。下排为九格联合筛选和两个能量比。阴影及虚线标出接受区。}{Top row shows PS and width alone. Bottom row shows the joint cuts. Shading and dashed boundaries mark acceptance.}
+\end{frame}
+\renewcommand{\insertframenumber}{34E}
+\begin{frame}{\B{100 GeV 四种筛选方案的变量分布}{Four EM selections at 100 GeV}}
+\centering\includegraphics[page=9,height=5.75cm]{pid/four}
+\capline{每类 1,000 个预留检验事例。上排为全层 PS 沉积和九格二阶矩。下排为九格联合筛选和两个能量比。阴影及虚线标出接受区。}{Top row shows PS and width alone. Bottom row shows the joint cuts. Shading and dashed boundaries mark acceptance.}
+\end{frame}
+\renewcommand{\insertframenumber}{34F}
+\begin{frame}{\B{从单元格的能量沉积定义簇射形状}{Defining shower shapes from cell deposits}}
+\smalltext
+\B{将 PS 与 ECAL 在同一单元格的沉积相加。以沉积最大的格子为中心，分别求出 $1\times1$、$3\times3$ 和 $5\times5$ 窗口的总能量。边界处只计探测器内的格子。}{Sum PS and ECAL deposits cell by cell. Center the $1\times1$, $3\times3$ and $5\times5$ windows on the hottest cell. At the boundary, include only cells inside the detector.}
+\gap
+\paircols{.51}{
+\key{\B{中心格和外围的能量占比}{Energy in the central cell and outer ring}}
+\B{\par $E_{1\times1}/E_{3\times3}$ 衡量中心格的占比。}{\par $E_{1\times1}/E_{3\times3}$ gives the central fraction.}
+\B{\par $E_{3\times3}/E_{5\times5}$ 越小，外围一圈的占比越大。}{\par A smaller $E_{3\times3}/E_{5\times5}$ means more energy in the outer ring.}
+\gap\key{\B{窗口内的能量分布}{Energy within each window}}
+\B{\par 对每个窗口 $W$ 单独计算能量加权质心 $\bar r_W$。令 $f_i=E_i/\sum_{j\in W}E_j$。}{\par Compute the energy centroid $\bar r_W$ separately in each window $W$. Let $f_i=E_i/\sum_{j\in W}E_j$.}
+\B{\par $M_2(W)=\sum_{i\in W}f_i|r_i-\bar r_W|^2$ 衡量横向展宽。}{\par $M_2(W)=\sum_{i\in W}f_i|r_i-\bar r_W|^2$ measures the lateral spread.}
+\B{\par $D(W)=\sum_{i\in W}f_i^2$ 越大，能量越集中。}{\par Larger $D(W)=\sum_{i\in W}f_i^2$ means more concentrated deposits.}
+}{
+\centering\begin{tabular}{@{}lr@{}}\toprule
+\B{单独筛选的变量}{Single variable}&\B{电磁候选区间}{EM interval}\\\midrule
+$E_{\rm PS}/E_{\rm ECAL}$&[0.0081, 0.1791)\\
+$E_{1\times1}/E_{3\times3}$&[0.5322, 0.8371)\\
+$E_{3\times3}/E_{5\times5}$&[0.9454, 0.9793)\\
+$M_2(3\times3)$ [mm$^2$]&[332.72, 754.92)\\
+$M_2(5\times5)$ [mm$^2$]&[533.28, 1106.01)\\
+$D(3\times3)$&[0.3546, 0.7008)\\
+$D(5\times5)$&[0.3186, 0.6627)\\\bottomrule
+\end{tabular}}
+\capline{五档训练样本共用一组阈值。表中每行单独确定一个区间，联合筛选时重新确定边界。}{Pool all five energies for training. Each row is optimized separately. Joint cuts use refitted bounds.}
+\end{frame}
+\renewcommand{\insertframenumber}{34G}
+\begin{frame}{\B{光子和正 $\pi$ 介子的 PS 与 ECAL 能量比分布重叠}{Photon and pion PS-to-ECAL ratios overlap}}
+\widefig{pid/windows-local}{5.68cm}
+\capline{50 GeV 预留检验样本，每类 1,000 例。虚线为各变量单独使用时的阈值。首末箱包含越界事例。}{50 GeV test data. Dashed lines show single cuts. Edge bins include outliers.}
+\B{\centering\smalltext PS 位于铅转换层之后。$E_{\rm PS}/E_{\rm ECAL}$ 反映簇射早期的相对沉积。}{\centering\smalltext The PS follows the lead converter. $E_{\rm PS}/E_{\rm ECAL}$ measures relative early activity.}
+\end{frame}
+\renewcommand{\insertframenumber}{34H}
+\begin{frame}{\B{比较总沉积与能量在各单元格之间的分布}{Total deposits and their distribution across cells}}
+\widefig{pid/windows-controls}{5.53cm}
+\capline{50 GeV 预留检验样本。PS 和 ECAL 取各自的总沉积。all 表示在整张 PS + ECAL 能量图上求和。}{50 GeV test data. PS and ECAL are totals. “all” denotes the full PS + ECAL map.}
+\B{\centering\smalltext 单独筛选时，PS 取 [24.53, 772.37) MeV，ECAL 取 0.720 GeV 及以上。\\}{\centering\smalltext Single cuts on PS [24.53, 772.37) MeV or ECAL $\geq 0.720$ GeV.\\}
+\B{全图二阶矩取 [779.63, 1628.71) mm$^2$，全图 $D$ 取 [0.2973, 0.6542)。}{Full map $M_2$ in [779.63, 1628.71) mm$^2$, $D$ in [0.2973, 0.6542).}
+\end{frame}
+\renewcommand{\insertframenumber}{34I}
+\begin{frame}{\B{用两个能量比识别外围沉积多或中心格占比高的事例}{Two ratios probe the shower core and outer ring}}
+\widefig{pid/windows-joint}{\B{5.55cm}{5.4cm}}
+\capline{50 GeV 预留检验样本，每点代表一个事例。左上图虚线框为两个能量比共同选出的电磁候选区。}{50 GeV test events. The dashed box at top left selects EM candidates.}
+\B{\centering\smalltext 1,000 个正 $\pi$ 介子中，509 个的 $E_{3\times3}/E_{5\times5}$ 低于 0.9431，369 个达到或超过 0.9810。\\}{\centering\smalltext Of 1,000 pions, 509 have $E_{3\times3}/E_{5\times5}<0.9431$ and 369 have a ratio of at least 0.9810.\\}
+\B{在余下的 122 个中，中心格占比的上限再排除 27 个。}{The upper bound on the central fraction rejects another 27 of the remaining 122.}
+\end{frame}
+\endgroup
+\setcounter{framenumber}{34}
 \begin{frame}{\B{ECAL 总沉积的判别阈值依赖入射能量}{The ECAL threshold depends on beam energy}}
 \paircols{.54}{\imagecap{pid/ecal}{原有 50 GeV 样本的 ECAL 原始沉积，虚线为 8 GeV 下限。}{Raw ECAL deposits at 50 GeV in the original sample. The dashed line marks 8 GeV.}}{
 \B{50 GeV 电磁粒子的 ECAL 沉积集中在 8--9 GeV。原有样本中，1,000 个正 $\pi$ 介子只有 6 个通过 8 GeV 下限。}{At 50 GeV the EM deposits cluster around 8--9 GeV. Only 6 of 1,000 test pions pass 8 GeV in the original sample.}
 \gap\B{将这个下限直接用于新增的 5、10、20 GeV 样本，三个能点的光子和电子全部被排除。}{At 5, 10 and 20 GeV, this same cut rejects every test photon and electron in the new data.}}
 \end{frame}
 
-\begin{frame}{\B{一个固定的判别条件能否覆盖五个能点？}{One selection across five energies}}
-\smalltext
-\paircols{.49}{\centering
+\begin{frame}{\B{ECAL 总沉积的下限随入射能量升高}{The ECAL threshold rises with beam energy}}
+\B{\smalltext 在 5、10、20、50、100 GeV，单独使用 ECAL 总沉积时，训练得到的下限依次为 0.720、1.499、3.130、8.001、16.427 GeV。}{\smalltext At 5, 10, 20, 50 and 100 GeV, the ECAL-only lower bounds are 0.720, 1.499, 3.130, 8.001 and 16.427 GeV, respectively.}
+\gap
+\paircols{.58}{\centering
 \begin{tabular}{@{}lrr@{}}\toprule
-\B{变量}{Variable}&\B{逐档}{Per energy}&\B{统一}{Pooled}\\\midrule
-PS / ECAL&67.35\%&62.25\%\\
-$1\times1\,/\,3\times3$&72.39\%&71.45\%\\
-$3\times3\,/\,5\times5$&89.12\%&86.09\%\\
-ECAL&89.44\%&74.26\%\\
-$M_2$&89.89\%&87.86\%\\
-\key{$M_2$ + ECAL}&\key{91.94\%}&\key{89.09\%}\\\bottomrule
-\end{tabular}
-\capline{接 SPD 后的三类平均效率。三类粒子和五档能量各自等权。}{Three-class efficiency after SPD, averaged equally over species and energies.}
-}{\smalltext
-\key{\B{逐档选择需要已知束流能量}{Local cuts assume known beam energy}}
-\par\B{在 5、10、20、50、100 GeV，单独筛选 ECAL 沉积的下限依次为 0.720、1.499、3.130、8.001、16.427 GeV。}{For 5, 10, 20, 50 and 100 GeV, the ECAL-only thresholds are 0.720, 1.499, 3.130, 8.001 and 16.427 GeV.}
-\gap\key{\B{五档共用的组合条件}{Pooled selection}}
-\par $674.53\le M_2<1680.22$ mm$^2$\par
-$E_{\rm ECAL}\ge0.650$ GeV\par
-$t_{\rm SPD}=2.4$ MeV
-\gap\B{加入横向展宽后，统一阈值的平均效率提高了 14.83 个百分点。}{Adding the transverse spread gains 14.83 percentage points with pooled cuts.}}
+\B{电磁候选筛选变量}{EM selection}&\B{逐档 [\%]}{By bin [\%]}&\B{统一 [\%]}{Pooled [\%]}\\\midrule
+\B{ECAL 总沉积}{ECAL deposit}&89.44&74.26\\
+$E_{\rm PS}/E_{\rm ECAL}$&67.35&62.25\\
+$E_{1\times1}/E_{3\times3}$&72.39&71.45\\
+$E_{3\times3}/E_{5\times5}$&89.12&86.09\\
+\key{\B{两个窗口能量比}{Two window ratios}}&\key{89.68}&\key{86.98}\\
+$E_{3\times3}/E_{5\times5}$ \B{与}{and} $M_2(3\times3)$&89.77&87.23\\
+$E_{3\times3}/E_{5\times5}$ \B{与}{and} $M_2(5\times5)$&89.75&87.02\\\bottomrule
+\end{tabular}}{
+\B{\key{逐档设阈}\par 已知入射能量时，各档分别确定电磁筛选条件和 SPD 阈值。}{\key{Per energy}\par With known beam energy, tune the EM cuts and SPD threshold separately at each energy.}
+\B{\gap\key{统一设阈}\par 合并五档训练样本，只用一套条件。两个窗口能量比给出的三类平均识别效率比逐档低 2.70 个百分点。}{\gap\key{Pooled}\par Train one selection across all energies. For two window ratios, the three-class mean falls by 2.70 percentage points.}}
+\capline{五档预留检验样本。两列均为经过 SPD 判别后的三类平均识别效率。}{Both columns give the mean three-class efficiency after the SPD decision on the five test samples.}
 \end{frame}
 
-\begin{frame}{\B{50 GeV 光子、电子和正 $\pi$ 介子的鉴别结果}{Photon, electron and pion identification at 50 GeV}}
-\paircols{.48}{\imagecap{pid/original50}{原有 50 GeV 预留检验样本。行表示真值，列表示分类结果。每类 1,000 例。}{Original 50 GeV test set. Rows are true species and columns are predictions, 1,000 events per row.}}{
-\B{ECAL 总沉积低于 8 GeV 时判为正 $\pi$ 介子。其余事例用 SPD 的 3.1 MeV 阈值区分光子和电子。}{Classify deposits below 8 GeV in ECAL as pions. Split the others at 3.1 MeV in the SPD.}
-\gap\B{三类识别效率分别为 70.5\%、96.1\%、99.4\%。340 个误判中，291 个是光子被判为电子。}{Efficiencies are 70.5\%, 96.1\% and 99.4\%. Of 340 errors, 291 are photons classified as electrons.}
-\gap\key{\B{三类平均识别效率为 88.67\%。}{Mean three-class efficiency is 88.67\%.}}}
+\begin{frame}{\B{50 GeV 时，397 个光子通过电磁筛选后被判为电子}{At 50 GeV, the SPD tags 397 photons as electrons}}
+\paircols{.55}{\centering
+\begin{tabular}{@{}lrrr@{}}\toprule
+\B{真值 / 判别结果}{Truth / prediction}&\B{光子}{Photon}&\B{电子}{Electron}&\B{正 $\pi$ 介子}{$\pi^+$}\\\midrule
+\B{光子}{Photon}&\key{601}&\hot{397}&2\\
+\B{电子}{Electron}&1&\key{998}&1\\
+\B{正 $\pi$ 介子}{$\pi^+$}&2&93&\key{905}\\\bottomrule
+\end{tabular}
+\capline{新增 50 GeV 预留检验样本，每类 1,000 例。行是真实粒子，列是判别结果。}{New 50 GeV test sample, 1,000 per class. Rows give true species and columns give predictions.}}{
+\B{\key{两个窗口能量比}\par 2,000 个光子和电子中有 1,997 个通过。1,000 个正 $\pi$ 介子中有 905 个被排除。}{\key{Two window ratios}\par 1,997 of 2,000 photons and electrons pass. The cuts reject 905 of 1,000 pions.}
+\B{\gap\key{SPD 阈值为 2.4 MeV}\par 998 个通过筛选的光子中，397 个达到或超过阈值。}{\gap\key{SPD threshold of 2.4 MeV}\par 397 of the 998 accepted photons reach or exceed this threshold.}
+\B{\gap 三类平均识别效率为 \key{83.47\%}。}{\gap The three-class mean efficiency is \key{83.47\%}.}}
 \end{frame}
 
 \begin{frame}{\B{固定电磁粒子接受率目标后的强子误判率}{Pion misidentification at a target EM acceptance of 95\%}}
