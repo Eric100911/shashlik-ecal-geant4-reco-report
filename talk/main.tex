@@ -254,18 +254,19 @@ $f(u)=a\,u/p+b_1\sin(2\pi u/p)+b_2\sin(4\pi u/p)+h(u)$\quad $p=40.4$ mm
 \begingroup
 \newcommand{\pidplot}[2]{\paircols{.54}{\centering\includegraphics[page=#1,width=\linewidth]{pid/four}}{\smalltext #2}}
 \renewcommand{\insertframenumber}{14A}
-\begin{frame}{\B{先用 PS 总沉积筛选电磁粒子}{Selecting EM candidates with the PS deposit}}
+\begin{frame}{\B{先用九格内的 PS 沉积筛选电磁粒子}{Selecting EM candidates with nine-cell PS energy}}
 \pidplot{1}{
-\B{PS 位于铅转换层之后。许多正 $\pi$ 介子穿过 PS 时只留下几 MeV 的电离沉积。}{The PS follows the lead converter. Many pions deposit only a few MeV by ionization.}
-\gap\key{\B{全层 PS 沉积下限}{Full-plane PS threshold}}
-\[E_{\rm PS}\geq 24.534\ {\rm MeV}\]
-\B{排除 83.78\% 的正 $\pi$ 介子，保留 98.68\% 的电子。部分光子在 PS 前没有转换，光子接受率为 75.26\%。}{The cut rejects 83.78\% of pions and accepts 98.68\% of electrons. Some photons reach the PS without converting. Photon acceptance is 75.26\%.}}
-\capline{5、10、20、50、100 GeV 预留检验样本，每类共 5,000 例。阴影为接受区，1 MeV 以上为对数横轴。}{Five test energies from 5 to 100 GeV, 5,000 events per species. Shading marks acceptance. Log scale above 1 MeV.}
+\B{将 PS 和 ECAL 的沉积逐格相加，找到沉积最大的单元格。以它为中心，只对 $3\times3$ 窗口内的 PS 沉积求和。}{Find the cell with the largest combined PS and ECAL deposit. Sum only the PS energy in the $3\times3$ window around it.}
+\gap \B{许多正 $\pi$ 介子在 PS 中只留下几 MeV。部分光子到达 PS 时还没有转换，沉积也很少。}{Many pions deposit only a few MeV. Photons reaching the PS before converting can also deposit little energy.}
+\gap\key{\B{电磁候选条件}{EM selection}}
+\[E_{\rm PS}(3\times3)\geq 15.321\ {\rm MeV}\]
+\B{这一条件排除 85.26\% 的正 $\pi$ 介子，保留 79.32\% 的光子和 99.52\% 的电子。}{This rejects 85.26\% of pions and retains 79.32\% of photons and 99.52\% of electrons.}}
+\capline{5、10、20、50、100 GeV 预留检验样本，每类共 5,000 例。阴影为接受区，1 MeV 以上横轴采用对数刻度。}{Five test energies, 5,000 events per species. Shading marks acceptance. Log scale above 1 MeV.}
 \end{frame}
 \renewcommand{\insertframenumber}{14B}
 \begin{frame}{\B{用九格内的横向二阶矩描述簇射宽度}{Shower width within the central nine cells}}
 \pidplot{2}{
-\B{将 PS 和 ECAL 的沉积逐格相加。以最大格为中心，在九格内计算能量加权质心 $\bar{\boldsymbol r}$。}{Add PS and ECAL deposits cell by cell. Compute the energy centroid $\bar{\boldsymbol r}$ in the nine cells around the peak.}
+\B{在同一九格内，用每格的 PS 与 ECAL 沉积之和 $E_i$ 计算能量加权质心 $\bar{\boldsymbol r}$。}{In the same nine cells, use each combined PS and ECAL deposit $E_i$ to compute the energy centroid $\bar{\boldsymbol r}$.}
 \[ M_2(3{\times}3)=\frac{\sum_i E_i|\boldsymbol r_i-\bar{\boldsymbol r}|^2}{\sum_i E_i} \]
 \B{正 $\pi$ 介子的沉积既可能集中在单格内，也可能分布得很宽。单独使用二阶矩时，接受区间为}{Pions can leave a compact track or a broad shower. The accepted range is}
 \[\textcolor{sea}{[332.72,\,754.92)\ {\rm mm^2}}\]}
@@ -275,7 +276,7 @@ $f(u)=a\,u/p+b_1\sin(2\pi u/p)+b_2\sin(4\pi u/p)+h(u)$\quad $p=40.4$ mm
 \begin{frame}{\B{在同一九格内联合使用二阶矩和 PS 沉积}{Combining width and PS energy in nine cells}}
 \pidplot{3}{
 \B{即使簇射宽度相似，许多正 $\pi$ 介子在 PS 中的沉积仍然较少。}{Even at similar shower widths, many pions deposit little energy in the PS.}
-\gap\key{\B{重新确定两个变量的筛选条件}{Retune both cuts together}}
+\gap\key{\B{联合筛选时重新设定阈值}{Retune both cuts together}}
 \[286.37\le M_2(3{\times}3)<856.53\ {\rm mm^2}\]
 \[E_{\rm PS}(3{\times}3)\ge 9.9955\ {\rm MeV}\]
 \B{与单用二阶矩相比，正 $\pi$ 介子拒绝率从 79.28\% 升至 95.74\%，电磁粒子接受率从 93.78\% 降至 90.28\%。}{Pion rejection rises from 79.28\% to 95.74\% relative to width alone. EM acceptance falls from 93.78\% to 90.28\%.}}
@@ -299,7 +300,7 @@ $f(u)=a\,u/p+b_1\sin(2\pi u/p)+b_2\sin(4\pi u/p)+h(u)$\quad $p=40.4$ mm
 \gap
 {\centering\begin{tabular}{@{}lrrr@{}}\toprule
 \B{电磁筛选变量}{EM selection}&\B{电磁接受率}{EM acceptance} [\%]&\B{正 $\pi$ 拒绝率}{$\pi^+$ rejection} [\%]&\B{三类平均效率}{Three-class mean} [\%]\\\midrule
-\B{PS 总沉积}{Full PS deposit}&86.97&83.78&77.36\\
+$E_{\rm PS}(3\times3)$&89.42&85.26&79.39\\
 $M_2(3\times3)$&93.78&79.28&80.23\\
 $M_2(3\times3)$ + $E_{\rm PS}(3\times3)$&90.28&\key{95.74}&83.47\\
 \key{\B{两个窗口能量比}{Two window ratios}}&\key{97.86}&92.18&\key{86.98}\\\bottomrule
@@ -644,27 +645,27 @@ $E_{3\times3}/E_{5\times5}$&0.1867&0.0095\\\bottomrule
 \renewcommand{\insertframenumber}{34A}
 \begin{frame}{\B{5 GeV 四种筛选方案的变量分布}{Four EM selections at 5 GeV}}
 \centering\includegraphics[page=5,height=5.75cm]{pid/four}
-\capline{每类 1,000 个预留检验事例。上排为全层 PS 沉积和九格二阶矩。下排为九格联合筛选和两个能量比。阴影及虚线标出接受区。}{Top row shows PS and width alone. Bottom row shows the joint cuts. Shading and dashed boundaries mark acceptance.}
+\capline{每类 1,000 个预留检验事例。上排为九格 PS 沉积和九格二阶矩。下排为两者的联合分布和两个窗口能量比的联合分布。阴影及虚线标出接受区。}{1,000 test events per species. Top row shows nine-cell PS and width. Bottom row shows their joint distribution and the two ratios. Shading and dashed lines mark acceptance.}
 \end{frame}
 \renewcommand{\insertframenumber}{34B}
 \begin{frame}{\B{10 GeV 四种筛选方案的变量分布}{Four EM selections at 10 GeV}}
 \centering\includegraphics[page=6,height=5.75cm]{pid/four}
-\capline{每类 1,000 个预留检验事例。上排为全层 PS 沉积和九格二阶矩。下排为九格联合筛选和两个能量比。阴影及虚线标出接受区。}{Top row shows PS and width alone. Bottom row shows the joint cuts. Shading and dashed boundaries mark acceptance.}
+\capline{每类 1,000 个预留检验事例。上排为九格 PS 沉积和九格二阶矩。下排为两者的联合分布和两个窗口能量比的联合分布。阴影及虚线标出接受区。}{1,000 test events per species. Top row shows nine-cell PS and width. Bottom row shows their joint distribution and the two ratios. Shading and dashed lines mark acceptance.}
 \end{frame}
 \renewcommand{\insertframenumber}{34C}
 \begin{frame}{\B{20 GeV 四种筛选方案的变量分布}{Four EM selections at 20 GeV}}
 \centering\includegraphics[page=7,height=5.75cm]{pid/four}
-\capline{每类 1,000 个预留检验事例。上排为全层 PS 沉积和九格二阶矩。下排为九格联合筛选和两个能量比。阴影及虚线标出接受区。}{Top row shows PS and width alone. Bottom row shows the joint cuts. Shading and dashed boundaries mark acceptance.}
+\capline{每类 1,000 个预留检验事例。上排为九格 PS 沉积和九格二阶矩。下排为两者的联合分布和两个窗口能量比的联合分布。阴影及虚线标出接受区。}{1,000 test events per species. Top row shows nine-cell PS and width. Bottom row shows their joint distribution and the two ratios. Shading and dashed lines mark acceptance.}
 \end{frame}
 \renewcommand{\insertframenumber}{34D}
 \begin{frame}{\B{50 GeV 四种筛选方案的变量分布}{Four EM selections at 50 GeV}}
 \centering\includegraphics[page=8,height=5.75cm]{pid/four}
-\capline{每类 1,000 个预留检验事例。上排为全层 PS 沉积和九格二阶矩。下排为九格联合筛选和两个能量比。阴影及虚线标出接受区。}{Top row shows PS and width alone. Bottom row shows the joint cuts. Shading and dashed boundaries mark acceptance.}
+\capline{每类 1,000 个预留检验事例。上排为九格 PS 沉积和九格二阶矩。下排为两者的联合分布和两个窗口能量比的联合分布。阴影及虚线标出接受区。}{1,000 test events per species. Top row shows nine-cell PS and width. Bottom row shows their joint distribution and the two ratios. Shading and dashed lines mark acceptance.}
 \end{frame}
 \renewcommand{\insertframenumber}{34E}
 \begin{frame}{\B{100 GeV 四种筛选方案的变量分布}{Four EM selections at 100 GeV}}
 \centering\includegraphics[page=9,height=5.75cm]{pid/four}
-\capline{每类 1,000 个预留检验事例。上排为全层 PS 沉积和九格二阶矩。下排为九格联合筛选和两个能量比。阴影及虚线标出接受区。}{Top row shows PS and width alone. Bottom row shows the joint cuts. Shading and dashed boundaries mark acceptance.}
+\capline{每类 1,000 个预留检验事例。上排为九格 PS 沉积和九格二阶矩。下排为两者的联合分布和两个窗口能量比的联合分布。阴影及虚线标出接受区。}{1,000 test events per species. Top row shows nine-cell PS and width. Bottom row shows their joint distribution and the two ratios. Shading and dashed lines mark acceptance.}
 \end{frame}
 \renewcommand{\insertframenumber}{34F}
 \begin{frame}{\B{从单元格的能量沉积定义簇射形状}{Defining shower shapes from cell deposits}}
@@ -711,6 +712,30 @@ $D(5\times5)$&[0.3186, 0.6627)\\\bottomrule
 \capline{50 GeV 预留检验样本，每点代表一个事例。左上图虚线框为两个能量比共同选出的电磁候选区。}{50 GeV test events. The dashed box at top left selects EM candidates.}
 \B{\centering\smalltext 1,000 个正 $\pi$ 介子中，509 个的 $E_{3\times3}/E_{5\times5}$ 低于 0.9431，369 个达到或超过 0.9810。\\}{\centering\smalltext Of 1,000 pions, 509 have $E_{3\times3}/E_{5\times5}<0.9431$ and 369 have a ratio of at least 0.9810.\\}
 \B{在余下的 122 个中，中心格占比的上限再排除 27 个。}{The upper bound on the central fraction rejects another 27 of the remaining 122.}
+\end{frame}
+\renewcommand{\insertframenumber}{34J}
+\begin{frame}{\B{全层 PS 与九格 PS 的筛选结果}{Full-plane and nine-cell PS selections}}
+\paircols{.51}{\centering\includegraphics[page=1,width=\linewidth]{pid/ps-full}
+\capline{五档预留检验样本，每类 5,000 例。横轴为全层 100 格的 PS 沉积之和。阴影为接受区。}{Five energies, 5,000 test events per species. Shading marks the accepted PS sum over 100 cells.}}{
+\smalltext \B{分别用五档训练样本确定全层和九格的 PS 下限。两种方案都用 2.4 MeV 的 SPD 阈值区分光子和电子。}{Train each PS threshold on all five energies. Both selections use a 2.4 MeV SPD threshold for photons and electrons.}
+\gap\centering\ifdefined\English\setlength{\tabcolsep}{4pt}\fi
+\begin{tabular}{@{}lrr@{}}\toprule
+ & \B{全层}{Full} & \B{九格}{Nine}\\\midrule
+\B{PS 下限}{PS cut} [MeV]&24.534&15.321\\
+\B{光子接受率}{Photon acceptance} [\%]&75.26&79.32\\
+\B{电子接受率}{Electron acceptance} [\%]&98.68&99.52\\
+\B{正 $\pi$ 拒绝率}{Pion rejection} [\%]&83.78&85.26\\
+\B{三类平均效率}{Three-class mean} [\%]&77.36&\key{79.39}\\\bottomrule
+\end{tabular}}
+\end{frame}
+\renewcommand{\insertframenumber}{34K}
+\begin{frame}{\B{缩小 PS 窗口和降低阈值各有什么作用？}{Effects of the PS window and threshold}}
+\paircols{.54}{\centering\includegraphics[width=\linewidth]{pid/ps-migration}}{
+\smalltext\key{\B{固定下限为 24.534 MeV}{Keep the cut at 24.534 MeV}}
+\par \B{从全层改为九格后，正 $\pi$ 拒绝率从 83.78\% 升至 87.54\%，光子接受率从 75.26\% 降至 73.96\%。}{Using nine cells raises pion rejection from 83.78\% to 87.54\%. Photon acceptance falls from 75.26\% to 73.96\%.}
+\gap\key{\B{将九格下限降至 15.321 MeV}{Lower the cut to 15.321 MeV}}
+\par \B{多接受 268 个光子，也多接受 114 个正 $\pi$ 介子。光子接受率升至 79.32\%，正 $\pi$ 拒绝率回落至 85.26\%。}{The nine-cell cut accepts 268 more photons and 114 more pions. Photon acceptance rises to 79.32\% and pion rejection falls to 85.26\%.}}
+\capline{五档预留检验样本，每类 5,000 例。每点一个事例。竖点线和横虚线分别标出全层和九格各自的下限。两轴在 1 MeV 以上采用对数刻度。}{5,000 test events per species. Each dot is one event. Vertical and horizontal lines mark full-plane and nine-cell cuts. Both axes are logarithmic above 1 MeV.}
 \end{frame}
 \endgroup
 \setcounter{framenumber}{34}
